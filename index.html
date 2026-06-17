@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stephen Tiliki — Writing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #FAFAF8;
+    --bg-card:  #F2F0EB;
+    --border:   #DDD9D0;
+    --text:     #1C1C1A;
+    --muted:    #6B6860;
+    --accent:   #5A7A5C;
+    --accent-light: #EBF0EB;
+    --serif:    'DM Serif Display', Georgia, serif;
+    --sans:     'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 100;
+  }
+
+  .site-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .header-tag {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── NAV TABS ── */
+  nav {
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0.85rem 1.25rem 0.75rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.18s, border-color 0.18s;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── ABOUT PANEL ── */
+  .about-hero {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+    margin-bottom: 3.5rem;
+  }
+
+  .photo-bubble {
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 5px var(--accent-light);
+  }
+
+  .photo-bubble img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .about-text h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+  }
+
+  .about-text .role-line {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.1rem;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 0.97rem;
+    max-width: 560px;
+  }
+
+  .about-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-grid h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .about-grid p, .about-grid li {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .about-grid ul { list-style: none; }
+
+  .about-grid ul li::before {
+    content: "–";
+    color: var(--accent);
+    margin-right: 0.5rem;
+  }
+
+  .contact-line {
+    margin-top: 3rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .contact-line a { color: var(--accent); text-decoration: none; }
+  .contact-line a:hover { text-decoration: underline; }
+
+  /* ── WORK PANELS — SAMPLE GRID ── */
+  .panel-intro {
+    margin-bottom: 2.5rem;
+  }
+
+  .panel-intro h2 {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.01em;
+  }
+
+  .panel-intro p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    max-width: 540px;
+  }
+
+  .sample-list { display: flex; flex-direction: column; gap: 1px; border-top: 1px solid var(--border); }
+
+  .sample-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .sample-item:hover .sample-title { color: var(--accent); }
+
+  .sample-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .sample-title {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+    transition: color 0.15s;
+  }
+
+  .sample-desc {
+    font-size: 0.87rem;
+    color: var(--muted);
+    max-width: 640px;
+  }
+
+  .sample-meta {
+    margin-top: 0.6rem;
+    font-size: 0.75rem;
+    color: #A0A098;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── SAMPLE MODAL / EXPANDED VIEW ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,28,26,0.55);
+    z-index: 200;
+    backdrop-filter: blur(2px);
+    animation: overlayIn 0.2s ease;
+  }
+
+  @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; overflow-y: auto; }
+
+  .modal-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 740px;
+    padding: clamp(2rem, 4vw, 3rem);
+    position: relative;
+    animation: modalIn 0.22s ease;
+    margin: auto;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: var(--sans);
+  }
+  .modal-close:hover { background: var(--bg-card); }
+
+  .modal-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-title {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 3vw, 1.85rem);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-meta {
+    font-size: 0.78rem;
+    color: #A0A098;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-body h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+
+  .modal-body p {
+    font-size: 0.93rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+
+  .modal-body ul, .modal-body ol {
+    padding-left: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal-body li {
+    font-size: 0.93rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    line-height: 1.75;
+  }
+
+  .modal-body strong { color: var(--text); font-weight: 600; }
+
+  /* QA-specific styles */
+  .qa-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+  .qa-label.before { background: #FFF0F0; color: #C0392B; border: 1px solid #F5C6C2; }
+  .qa-label.after  { background: #F0F7F0; color: #2E7D32; border: 1px solid #C2DFC2; }
+  .qa-label.flag   { background: #FFF8E6; color: #B8860B; border: 1px solid #EDD97A; }
+  .qa-label.note   { background: var(--accent-light); color: var(--accent); border: 1px solid #C2D4C2; }
+
+  .qa-block {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 1.25rem 0;
+  }
+
+  .qa-block-header {
+    background: var(--bg-card);
+    padding: 0.6rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+
+  .qa-block-body {
+    padding: 1rem 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .qa-block-body.highlight-before { background: #FFF8F8; }
+  .qa-block-body.highlight-after  { background: #F6FBF6; }
+
+  .annotation-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .annotation-row:last-child { border-bottom: none; }
+  .annotation-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .annotation-text { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .annotation-text strong { color: var(--text); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .about-hero { flex-direction: column; gap: 1.5rem; align-items: center; text-align: center; }
+    .about-text .role-line { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; }
+    .photo-bubble { width: 110px; height: 110px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tab-panel, .modal-overlay, .modal-box { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="site-name">Stephen Tiliki</span>
+  <span class="header-tag">Writing Portfolio</span>
+</header>
+
+<nav id="main-nav" role="tablist" aria-label="Portfolio sections">
+  <button class="tab-btn active" role="tab" data-tab="about" aria-selected="true">About</button>
+  <button class="tab-btn" role="tab" data-tab="longform" aria-selected="false">Long-Form</button>
+  <button class="tab-btn" role="tab" data-tab="landing" aria-selected="false">Landing Pages</button>
+  <button class="tab-btn" role="tab" data-tab="shortform" aria-selected="false">Short-Form</button>
+  <button class="tab-btn" role="tab" data-tab="qa" aria-selected="false">QA &amp; Editing</button>
+</nav>
+
+<main>
+
+  <!-- ══ ABOUT ══ -->
+  <section id="about" class="tab-panel active" role="tabpanel">
+    <div class="about-hero">
+      <div class="photo-bubble">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAGQAZADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD17bzS4p+KTFXcyEApwFAFOxSuAgFLilxS4ouMT8KWgUuKVwsIBzRinYoAouCQgoxTgKcBSbHYaBmlC04DFLSuAgHFAFKaMUhh3oxSgU7FADQKUUoBpcUXAAKMUoFOxRcEhuKUDinUYpXHYbilAp1KBSCw3FFOxxSgUXGIKRokfggU4DrTgKQGddaYkg4UVhX+igg/JXYAdKa0av8AeApNFJnlereHFcH5P0ritb8DwXJJaLn1Fe+XWno4OAKy7jR1Yn5BWbRSPn6L4fxK2CjsPc1oW/gK2GM24P1Fe1LoaZ+4PyqwmiJn7gpWHc8gtvBduo+W3X8q0IPCEXA8kflXq8ejp/cqxHpCDnaKLBc8wg8KRrgeUPyq/D4YQAfuv0r0dNMQdhUq2CDsKfKFzz6Lw2ij/V1bi8PqP+Wdd0tnGO1PW2jHanyiucZHoC/88xVqPQl4+SutEUf92nBFHYU+ULnMx6Ig/gFWI9HX+5W/gelLRYRjx6Qo/gFTJpaD+EVp0GiwFJbCMdhUi2kQ7CrGDRinZAc79aXFLilxW1zESlxSkUAc4o5hABS4pcUuKVxjQKdjilxS4ouPYTFGKdilAz2ouA0ClAp2KMUri1EApcUuKUCi47DcUuKeAKMUBYaBzS4pwFAFK47CAUuOacBS4ouOw3FKBTsUuKLhYbilxS4pQKm47DcUoFOxijFFwExQBTgKUCgBuKUCnYpQBQOw0ClA4pwFLilcdhuKNgPYU7FKKLgN2L6UoA9BS4pcUAJSigUYouAuKMUAUuKLgIRQBinAetGKLgJilxTsUYxSuA3FAHNOxS4oAbijFPxSgCgdhgFAFP20oWi4jmwKMU7bS4wK0uZWYwCnKPWjvSii47BilxinYoYYouFhopyimg05aVx2HbaXFLjvg0uKLhYTFAFOxSgUXCw3BoxTsUoHtSuOw0ClAp2KUCi4WGgUoGTTgKXbRcdhAOaXFKB+dGKVwsJS4pwFGKLhYbjmlA9qcBS4ouOwzHNKB7U7FOAFK4DQKdjilxRii47CUYpaXFFwsGOOlGKXFLilcLDcUYp2KMUXCwgFOA9qAOaXFFwsNx6UuKUClFFwsNxTgM0uOKUCi4WG4pcGnAUYwKQxAKXFLilAoAbijFOxTgKBWGAU4CnY/GgUAJijFOxScUDOcAFDdKUUMOK0uZ2GUopBTlHNTcdh4HFDdOKeo+WkkHAouOxCRTl60EZpyikBKBxQRTlHFLincBopcUuKcBRcLDMe9KB70u3mnAYouAgFGPanAd6XHNK4DcUoBFKBS4ouAmOaMUtLRcYlOA4zSUtFwsGKKWilcYYpR6UCnAUXAQUuKXFGKLgIBS47UoFLjNFwGjrS4pQtKBSuA2lxS49KdgYouFhuKUCnUYouOw3FGKd2o/lRcLCAU4CgCnCgLBgUfWloxQFhKKXFGKB2AdKXpRjFKKAsIKUUtKKAsIRxRS0ooA5sClK/LSinN901VzMrtgdaFYZqC5mC96zpr9UJ+YVNx2OgR12jmmyEcc1z66qOBuqYairbfmpOQ1E185PWnIKzoboN3FaFuwYZpKRTiWgOKWnY4pMVZFhMUtKBxRRcLCY4op2KMUXHYBRSgUuKAsNpccUuKMYpXCwlKOtLigUBYAOKUCl96DxQOwYzRilBoBpXHYAKWjtzS0BYKXFJjFKOlFwsFKKMUoFA7CUooxS4wKQBS0gpwoAKTvTsU5Up3AjpcVMI6XyqVwIccUCpjEaTZQA0ClxS7fwox7U7gGPejGBSgcUoFO4DcelAFOxS4pANxS4pwU4oxincBvNKB7U7FAFK4HOAc0kxCxnmndOaoX82FNFybGTq1zsB5ridb1gQE/NWx4hu9obmvNfEN0ZpCAapRuS5WNmPxHubG+tay1oyEfN+tee2UTGTNdJpcR4qaisXTdz0XSrzzAOa6ewlyBXD6ErAAV2GnA7RXIp6m8oaG/GdyilAqG3OQKsAcV0qRhYAKKWjFO4WE7UuKMU4UrjG0uKdik7U7gIB7UuM0DpSilzAJS4oNAOKLgFKKN1APrRcBQKXApN1JmlcB1KMUzPNLmi47DqXFNHpS59KVwsOH4UtMzS5ouFh9LTBSjincLDsUoApoNOBouFiRQKlQVAGqRH9qQywqipAvtUKSVKJBQOw4oPSmFB6U/ePWmlxQFiNkphWpCwpuaBDMUoHNLml4p3EAWnhB6ULUqUXCwwRikMfFTgA0jKKLhYrlcUmKmYelMIAp3Cxy0nCGsHV5SqnnFb0v3DXOa4PlNK+pJwHiq6IVq4aUmVyx55rr/FIyGHauSUYFdlNaHNPcs20YABxXUaDEJI1OK522HyCuw8LRbokrlxMrI6MPG8jqNItMBTiumtICqDAqno9uCq10UVuAgry1K8j0ZRsiCJSKsJSmPFIvBrtpvQ5JoWjtRS4q7kWEBpc0hHelx707hYM0ZpOtLmlcEhc9aKTNGaLlWFoFJkGgn0ouFhaO9NzRmlcOUfQKZmjPFFx2JBRmoy6cAuoP1qP7RHvILqMHrmi4WLINGahM0YAJdcE4Bz1NKsilmUEEii4WJc04GmDnvTl6UXCw8UtNHFKPWi4WHUopo604UXCwY9KcAaBSii4rCgnFOVjmkFOAwaLhYduNLk0gpePSncVg5PFFKDRjii4WEpwoAp2KYWAHFODkGmgcUoFAEoel31EKHOENADZ5gg61nXF+qZ+aodUuSm7muO1rVvK3EtiocirHRyj92a53Wh8rV0ko+Q1zmtfdYU7k2PN/E6/erkQvauy8TYw1cntrspv3TlmtSzZj5Old94Sh/cpx2rg7AZbb716Z4RhxCnrXBjZWR24SN2dppEWAvFb6x/IKz9Ki+UcVs7cKPpXm0jtmUZVwKqtw1X7heKov96u+mzlmhM0uaT3oFa3Mx1IfTtQKCaLgJ3paOKTNK4BRn0puaTNK4x/bmkzTGcKpJ7VznivxpoPhyz+0alfRxD+7n5/wHenqwOlLYqhd6vY2sbST3UMaKOS7hcfnXzr49+P11MWtvDsCxqAR9okB3Y9QOleL654s1fU5TLf6hLOzD7pkOK2jRk99DN1Etj6w8Y/GjwzoqtFbzjUJsYIg5UH3bpXmGtftEawfMXT7K3tkOQpkO/8e1fPkt3IzYZs9uvFQPdFsqDkZ6HtW8aEVuZuo2eraj8YvF163mHVnRcAYiQKF59KxLn4k+KJ5t8uvahuU5/1xGB7VwPnHIYZJPGM8UKueCTxyavkj2Iuz0SD4ieJvtA2a3dqAM73mb5fXvXVaR8YPGcBW4XVnuVMgjVJApDdznv6fnXh5byzsZiPfOantpZAQ2/aq/d4xk1E6aexcJtH134U+PFuQItc07ZsLLJNbNuUlepwea9U8M+MvD2vQGXT9SikbAYxsdrqD04PNfAlteX6EpEodnbLA8lgf6cVu6Drd9DBJeNLJFcxbQH3kMMngj6YrlnTcdTpg+Y/QGNwyhjxn3pc18y/D7413unslvrpbU7VT8t0vDj6g9f519A+GvEWm6/pyX+nXCSxOB0PI9iOxrK43Gxtg08dKjTB5608Gncmw4U6mgU8UAKBmnDOaQCnCncAANOFApQKdxCCl5p2OKQUXAXHtS96KX8KEwsA9KWilphYFFJP/qzn0p3emTH90aLhY5bXnKq2DXl3i+Zwr4bFeneIPutXlnjA/K9RB+8Oex63L9w1zetn5WrpJf8AVmua1wfKaE9Qsec+J2+8PrXNIpNdF4nzlvrWHEK64PQ5ZLUlsV/0pBjqa9X8JRYhT6V5dYL/AKbEP9qvXvCcf7lPpXmZlLY78EtGdppkfyitIrxVbTlwgq8RXLT2NpvUoXK8VmS8NWxcrkVj3XD811U2ZTQ3NFNBOKcK2uZ2AnikLUjmo949aLhYkyKRjTd1JIfkJ64FFwsDsFBNY2v+KdG0OAy6jeRQoRwxauZ+JHxE0zwtpj/6Ssl2V/dRDkk+9fJvjLxfqevalNPfXDOCSUiB4X6CtaVJz16Gc6ijoesfEr453Uzy2ugMYoVyouCcMeew/wAa8Q1jWr/U5mudQuZriQnl3ckn86ybi4JAYjG7ht1VJLiR2PQjsK7YQjBaHPKTkWbm6VyuwbVHJGeTVSSZmXIxx0wKdBaTzYYAjIrX07w5e3LqGjKjuTQ5pDjTlLYw2DEjgj6VNFBK4XbGWIHXFd9Y+F7aGPbIA7HrxxWpZaPaWyhUjUH1x1rF4hdDqhhG9zzptLu/KDiHG7sB0q/Z6DPPEMZXcO/evQjBEONoIpPKQHoM/Toayddm8cJFHCN4Qnx94E0n/CL3asC5JIHy813oyBgc0nc7h+lT7aRSwsDjl8NX0saCQtiGMooRsE55qWTQtTQBljlkAbIXGQEHQetdpbleGXrW1p0gZRuGcHmsp1pI3p4WDPNIjOrRi4jESL98hMKmepUD/JrpPBXjW68P3H2mwvJ4mLgLGTxJz3Xvmu1Om2N4nlzQRN2OVrm/EXgMTI8+mAbgSTHnnPsa51iIt2lobzwM1G8dT6B+Gvxa0nxP5dlOY7S9ZtoVj8rf7p/pXp8ciNjDA55r4DtDqGkXTQvE0MtuxUBc7iWPB/D2r274WfGW4s2isNefz4OE+0sDuQgdG9q6PNHnyp2Z9KCnDpVHSb+21CziureZJY5FDBlPGKu0rmVh4NOFNFOFO4rDh1pwpopadwsO4paaOtOFFxcoUtIOKdRcLMB1pRSU4UxWCmT/AOqNSCorjmM0N6AjlNfHytXlXjM4Vq9V177r15T40/iqab94qa909flH7s1zmtj5WrpJXTYea5zW2Uq2DSuOx5r4p4JNYEZFdB4r6Nj1rmkzmuyD0OSa1NDTTm+iA67q9m8IwyNCnHavI/ClubjWY1I6c1754ZtQkCcdq8TMql6kYI9TBw5aTkzbsomRBVkg1ZtovlGaJo8Zq403GJi6l5GZdHg1jXR+et27T5TWDeKVk5q6UtS5LQjFOHNNFOH1rouZkcvFVyxqzOBiqbkA9aTYWJA+BnPAry/4xfEYeGLfyrOaGWeQ4CHt7/8A1q6nxt4ksdB0uW5urjy0VTyBnJ7Cvjfx54mufEGvXF9M+8s2ETsB2Fb0Ic7u9jKrPlVkV/EWtXOr6nPeXty0ksrbsk9Cf5Cubdyz7gcYzg571IzAI4JDMD3qAgyOAPmxnbjqa9DZHJqyOVnllI5IYcVo2Gj3Ny6yCJtvTpgVc0fR5ZrlPkxxyK9B0zT47aFUAyQO9c9StbRHZRw/NqzE0TQFiXzJ1Bwc10MUCIuEUAegqZyAuKauCMVzSlc9CFNR2I2GOOtIfXPApz8exqInC4qGaJCtkntTAMnJ4zQSetAP50hg3TOTxSEk9aeMY5I55pCB/hQAsBwcHmtKym2sGBHvWaABzVq1I2k8VMi4uzN3T7r5zluWPrW3a3Awp6HuR3rjoyRhgc+vtW3p8+9QrHDdOK46sD0MPU6M0tY0HTdetTFKvk3GPknThlNeUeItK1Xw5qBtb9N9u7b0dc7X7Z49jXq9rMQcgnitHULGy13SZNPv0DqR8rfxIexBrGlXlRdnsXicJGvG63Mb4C+OZdL1hdIvLqabTTwhY8I2evsDX1JaTpPGrIwORnivhLWtPvfDOrm2mJMTN8jhcBx2P6V9RfAjxf8A2/4fS1ncCe2ARsjlgOhr0FNPVbHz1ak4Oz3PU1p6/WmL0py81dzCw8UjMBQxwtUbq42ZwcUnKwJF0SrnrUiyIe9czPqYR8bqkt9UVv4hU+0K5DpAw7EGlrKt71WHXNX4pge4pqaYnEnpwpgOaXJq7k2Hiorj/V0/NR3JxEaGwS1OV1/7rV5R4y6NXquvn5WrynxkeWqaT94dT4T0GTUwU+9WJquoKVPzVxZ8TqeN1QXGs+d0brWnsmS5ofrkwlLAHrWRHEetWGkMzZNTJGK3TsrGD1ZqeCQI9diJ6EEV7/4fVfITHpXgPhz5NWhOe9e5eGbjNugJ7V4OYPlxUZeR6dBOWGaXc7CIAKKbNjtUUMgKilkYY5rvdROBwqLTKN4dqk1yusXapJye9dJqMqBTXm/jK9FvKDu4J4NcNOqnV5TuVP8AdtmsL9fWni+HrXA/24Afv1MmtBv4673FoxVmdpNegjrVaa6AQnfggVyw1XeQAc1W8Ta6un6BdXblcJGxww4Jx61PWxXL1PG/2h/GEl1qjaLBMGt4TumC8bm9K8Tf94QCDwNxFaGr3st/qE1xO53ySGRj+NZzAuxx1J617EI8sUjzZvmdxoQyM7g8Djp1NTabA0t3k5IB+6KlkVIrfackkce5q/4dt23iUIxB5BNEnZFU46o7HQLZY4lYxgNW3nGe/pVPSkIhBbk4q4cHJ6kVxM9aGxBIc+9R5I55qRxg8fpTSpGM55qWaoYxz1PPvSFRtyKdj3xQpJU8Y+tSMiZT1/OlRTUn1NByB1pXGM2HjcaAMDn86VuRwaemKAGjGPepoV446U3Axx/KpYjtB96QdSaMBsjBOPSr1gcHG7GOtUI9obABJ7Vdt23SLngkc8VjUWh00nqbNsfnAI61saeCrg447/SsS2xt287RyPrXQWJ3L0PmdWU9Pzrz6qPUhLQreLdEXVdOa3wFmQboXB5B9K5r4O6vL4a8ZxRzK0cLOIJQx43HoTXdSzFREzZJHB96434haR5VzHrVoCiSECTYOQR0P51eHqWfKzjxuHU48y3Pq61mEkCybw2R1HSnmYLXEfCrxJ/b3g+1uHdfOjQRyrjBDDit68uwneu/m0Pn+XU1J7oBDg1gateYU/NVS51VRkF653WdUXacNS1Y7WKmua2IXxvxzUWna/kj5/1rk9auPPlIznmotPY+coBrV01yijJ81j1rS9TMmDmulsbrIHNeeaGzBVzmut0+UhRzXlSxHLKx2uhdHVQzjHWrKSqTWAtztHJqaC8y3WuylWujlnSsby4PSo7viI1WhuRjrUN9dfIea3ctDJR1MDXz8rc15X4w+8wNeh67eABvmrzDxZdB3IB706PxCq/CcSBg5xV20GRVdhip7U89a9BnIatsvAFXBVS2bIBqyWrFlJXL2jNt1KE+9ex+Gpf3Sc14ppzYv4v96vYfDTZgT6V4Wb6Siz18Cv3bR2tvONo5pbu5CITn9ayTKUXrWFrmu/ZUYSBtuOorgeLduVblRwvNK5e1a/UAjdXlvxIvi9uArYIkGKk1PxhaNuKzbm9MHNcRrOpTajPuYYQHgV15fgqvtvaVFY1xNWlCk4Rd2yGGaVzy5/OtOxEjY+Y1m2Ee4V0mmW2SvFeriqvIjlwtLmLFnGwbkmuF+O2s/Y/DgsFx5lwwGOQQO59xXpawBAWx0rwz9oS9WTVLOzWYsIkZ2UjpmuXBVHWrJHRjaap0W0eSytkyE8ndhcd6dHGGAGcEjJohjaR0Xoc8f41fWHeGbB4HHH419C2fPpFFYmbBY5b27Cug0jCyIEJ2nnA6VXsIQ8uAvYcD9a6Oxt44ptiplT2JrKb0OmlDU3tOAFuo9B6VM5ABzx702AARABcU6TBHHHbpXOzviVnKhiM9KazjpnkinMoxzxULAI2ByPaobNUO3DpyOaUZ45H1qMOAOpJNI0jYDAc+5pDJFPJyeaXI7mq5d8k8cn0puXI+8RmpHsTsRTlbjsKrbe+T+Jp6dsn9aBlk8j1p2QW57VWO4cbjgULnPJNIRbU4ergYxyqpI+YZz6e1ZiMQwIz165qypRlDbctnrnmokrmsJI37J98ybCQvc9CSf5V0tiyCBhwFb8T1rj7Fm8sbXJOcgHp9a14buUx7N3IHYdf881xVYHpUZXRvk4jUEg56KOOfU1oXFpFqGlzW8iggpxk5rBguQZC3I4454ziup0KQNKqMwzjrXLNW1Nnsc78HNSl0TxbcaTPIzJdZAHow6fpXq+tXRWJipzXkvjO0k0rXrPVbfcAsivlfXOD+lek6pP5tksm4NuUHI+lehRnzxTPnsVT5JnHapq9wLllH86zZ76aUEMeKZqr4vGzVYNXeoo4LikZPNT6cP9LT61BkYqfTv+PxPrUzb5WXT+JHouiIGRa6W2iwua5zQvuLXT25/d18pWb5z3V8KILt2UcelVYbwiQDNWb77prIH+uH1r0cG7nFiInUQXX7sHNV9QvMRnntUEBIjFUdYJ8lue1emlc4L2OS8U6sEcrurg9RuGuJCe1anircb0AsTWNs4rspwSVznnJsoOeKfbmoZDxUlt1H1rd7GJsWp4q12qrZjIFXgnFYPc0jsOsuL2I+9eueGX/0dfpXkluNt1Gf9qvVvDBxbp9K8PONketgNmjo5G+TiuL8ZN+5c+xrr3PyVxvjVsWz/Q14VDWtE9GKtFnjbtmd/wDeP86cz4FMXJmf/eP86WVTivvIrQ+cbJ7C42Oea7DRpdwTiuCiba9dZo9wFROe1cOOp8y0O/Azs7M6ppMKTwfavm344XL3PjCX5FAVFUY7ivfp7xVgLFugr5u+JN0114vu5GDHbx83aufK6LhUbNczqJ0kjCtk2zRuxVWOQeKv2kDPKYkBABOSO461DZx7FSRiX+YZ/GtOyBa5kZRglcqSe1e42eNFC2NowuZG4jRRyT/Pmuh02zVtzg7sngk8/SqsBeeeJQmU6cjrXQWcCQjLDPfp0rKTOmCGqgAPfHGB3qOYYHerrAAE4IzVO7YZHFZM6olKUnd149DUfAJHpT3OTyOaj4yQfzqGaoXHGFpAp7j86XdwMH260objk0rMaGlRjOKaQRyakJA5zxTWIK9aRQDtinBDnIGTQFB6daljU/8A1qBMjODnjBo29gcZqZVDdQeKAvGadhFfkdhipo2K9uOtGBzxSL1x271LQ0aenkMw2g9Oa6CCPcUbDBsZrndOkVJQcrgiuhs7mLby2QDxXHWi+h6OHkramjBb5KyA4Iyef51vaS4SaNeDgdR3rAScYXktketaWmzbLgYxjOa4KidjtjqdD4409b7w1NJGMyRLuzj09MUmkXBn8LWjnvEATnOSOK37OL7Xpk0DjPyH9a4vQJBFo8sBG1o5XTGMY5rfAO94njY9aXMXVcm7Yiq6A9KuXY33DGmxxDNe2tjxiJVJqzpykXafWl8sAU62IW4U+/Ws56pmkH7yZ6DoTDYK6e2b5BXE6HcDK85rqYLgBBXy+JptTPbhK8UT35G01jFh5uCe9Xbu4Gw881z91eqkvLV2YKLuc2J2OmhnUIKp6pMrQsM4yKy01AFQd361S1LUPkI3V6qTPOZyficZvBisvYcVo6lIJrjd1qDaPSulTsrGahc5qQjFTWnUfWqTycVasWyRXTLY5Ub9iuQK0VXjpWfYMMDmtNSMDkVzyNlsNUATKcfxCvSfDswECYPavNXYBgfQ11fh6/AiUFsYryszpucE0elgJWbR3D3Hy9a5LxpKGtX+hq+9+oX7wrk/FmoB4nUHsa8bB0JSqo9OrJQgzg4FzIx96fcLgdKS1GST71LcdK+zWh84zLlbaxq9p99twN3Ss664aq6MQeCaJQUlqEKjg7o6yXUP3DAMM4rwTxQzS6xfSjO9pON3sa9WVyyHcTivKtaH/E3kDNj942P6ZpUqSpvQdaq6iVxtnvaNgylGC7s/4VfiQZTyyRwAcHqp9Kh09W89InCggYPvxVvTY2FwFkVSudqH1FaNkRR0miW5ZQ5UdOVzWzsAPAHTtSaZCIoAFGRjJJqw6jopwcdfSsXudkVZFbbuz1xVeZAGJ9OtX9mAQOBiqd+wRC344HenYaZmXICn0/GqNxcxohYkKB1JNQarf4YhR07t0FYF1I8mZPMYseenA+go5QdS2xtjU4RnOMdiaY+qQkcMuPXNcjcSSnJWMtk9T2qq6zA4ywHpmjlRn7ZndJqMW37w49KVb2JwdvB75rh4hMCSpP0JzWlatNkAbse/8qzkkbQqyZ18Fxu+6c4q/HL8uSRXP6c7KOa1UbPAx71lc6FqXRIvfkY5+tJO+ITg+lQZGTTbl8QMR1xxRcbQ17gYznp3qH7X+8wG4rOupjtOM1lXN1KDhc/geaFqTJ2OsjvFHIbHPPPStXT9TXOzzF655NeXy3cu7Cls9881JbajIPvuT+mKp0roiOIcWev2uoxlhhtyZwTn2rpNIuAzKuRuJHTvXitlqwDLlunH1ruvCmoCVopkLgg/MN3v6VxV6Oh6OGxN2e9+FC+ShxyMk9zXJ6iv2TUtStgTgXDEZ9+f611PhOfzreKUAKzDBBP8q57xrFs8RXTKPlkCsOfauPL3+9aMcx+Fs52RsuTT425xTHQ5JxTQGBr3zw7lpjharuxDcUhLE96TaxNKw+Y2dGvijDJrqLbUgUHzVwsSsnNXI7plGATXBXwsZu52UsQ4qzOpvdSG0/NXJ6tqTGY7T3qK8upWBAFZcgZiSTzWtDDqmRWrc+hoR6y6DBJqC51V5AQCeaomPmkEfPSurlRz3LkT7+Seat26F8GstSydK1tKbevNY1dFc2pauxw15DLbSbXU/WprObGOa6/xVpkZRiFFcG+YJyh9a6aVRVY3OStSdOR01ncgAVe+2YHWuVgutuOal+2k96bp3IU7HRPd5PWrmnai8Z+U1yH2zJ6mrtnd4I5rOrSurG1Gryyudo2rSlcZNY+qXZlzuNUTeHHWoJZ97da56WHUHdI7KtdyjYmtRT7j7tNtDxTrjpXYcRkXnBqnnBq3enrVDdzWiM2yypVkKkcEV5jepnU5lYBsSMAT6Zr0iNsnFcHrFqx1a6VATliSc9O9AXEtD+8aUZJUDGK1LKNzMiqqlc8MR0Of51i2c4KssfAQ8j155rqfD8TPOCVHAzx6HmpZrHc6S1+5gAA4FPJ5YsM9s0wKNwY5xUcrkEnrn0rJnUkTOwWLJJ5Fczrk8juyo7EH+7W1czERhVO0+xzWTLDHku2S2euODU8w+U582Rlw0kpPXjtULWal9y84681uTFNmBgDtVSVkU5YgUOQchSFnC2Dt2nvUUthGz/dqS61C2hGXnRPqcVUGs2xyYy0uByUQn9al8zHeKJf7OXPAoMBh52g1EmvWj/Lkr/vDFTPqMMicMMdqlplp9iW25fIrUhOF/risbT3DPlea3raIuo7VJqncYrnOOnvinT7inepGt9pABOas/ZGe3Jz0HcVL0L6HNSod5BHGaryQxFgCM1Y1ZxDIFPUnFQQyKOcjr3ppEETaeknVeB6UwaOm4t5YP4Voi8gVfmdF+pqSK5t3fiVCf96qTaIcUypZ6aI2Xain6iux8KaXJPNlBtIBOMdfbNY9u0bMOf1rtfByx+YmBuG4DAPaufEytBs6cND3rHofhOW8tbRPtOGZcYAB6dvxq944jWW/troD/WQY6Yzg/wD16s29sJ9KVkwjKvr26/nVfxHmSysZ+cLlMgceteTgKl69zbHxvSZzjQ0xosirZwaYwFfRpnz7RV8mpI4ual2jNSRgZpsSRBJHhaEg4BNWJQMZqeNA0YrGpKxvTV2UJYeOmaz7mLY3sa3nQY6Vj6vhHVRU05XdiqsLK5ROKTFIDzThXQYjWHetLR+1ZxrR0qsq3wmtH4jV14bo2HqK821a0m+1FlTg16TdAzA96y59OVskrzU0Zey3HWh7Y888mYcFTTSsi9VNdleaYqjcFFZlzZAA/LXbCspHFOg4mAHIPNTRTlcUl3CUYkVT3kd61tzIyTcWagumxU9tKWIBNYyuTWlp5zj61DjY0U2zoLP7lOujxUdoflApbk/Kai2pr0Me9PJqgxwau3p61SRTJMqDqxxWiMmOjyTxXJ+IXaHVZgi7nYDj29q6HxBqFrGv2OOZY0XjO7BY1zkGlrNcfaUkJZehDdaydRXsdMcPK1yCzjYEZChmkPGO/wBa7Dw+gjR9xDMCF9sDpXHxyT2uoOMHarE4bv712uiRlYjlm+YZolsKC1L0jMAenqRVOWQ8hlK9vpVxuQwDfnWXe/Lk5IrKR1ojuJQc5wMep6VnXt4saEFhkH6iqupXN0T+4JYnplaxJbLU7kkz3CRKeyjJrOw27DNb19In8uL95J2Vax1l1PUBJ50skIIyiqpx+JrftNKtbQ+a0Rlb+91NSyXFqMhkAPTArRNIzacjkDpkrlCyyq2ck4zmur8MLFZLJNdTFWcYVMZIFRy3VtyAmAOlV5L9D9xCxHoKrnuZqgkR+J47e5m820idX/vBcZrJt45HVgQySJ2xww9avyyXM5ywKL9asWkbA4bnnihvQuK10L+gRgQZJz710+m5A25H1rn9PiKscDAPPFdBYr8hLYzWD3OqCJJjg5HHNbWj6e97bnyGLSleIx3rBmPJIya6nwFcsuoIuemMev4VhiJOEHJHZh4KcuVnmHiyKRZwQMFWwc1g3s8qBISxV2GWA/hH+NevfF/w/wDYtZa9hh229ziTAHCv3H58/jXmN7E0eXVOWOSSK1w1WNWCkjjxFOUJNFCW0t9tu8AeTGfMyueexxVFLaWOaRpJAAWyAFx+FbEF28bASxYAPXHBrRjuLWbAYY5zXQ52Ob2HNrcbY6NqEekR3onZGf5grP0Hbg1q+HfEt1pkitL8yBuW6Ef/AFq2PCMFhcXiLKI2HXL/ADYP0r16+8M+HPEnhYae1rCknVZ4VAZG9v8ACvKxmJjCSjJXTPVwtBxjzJ6lrwDrA1OyWVPm+Xpnr71t6zFnQJcHGx1cYOe+P61wPw40DWfDFxJaX0E09pk+VPC2QV7EjrXqFwsVxoM0cSZzEf4epAzXj02qeITi9LnVio81NnAs2O9N3k0khyfamCvq0fLkqsSaejHNRrnvUg60wHSn5ad5+1Rg8YqKc/LVCW42kqaicbmlOVmaMlycdazNRYOynvUBuxn71MMhdsk0oQsypzuGOKWk5pR1rUyFPStHSBntWa1aekDisq3wmtH4zbtItyVM1uMciorV9o61LJKQvBrnqJ3N6bVjP1C3UI2AKwb2EBTxWzfzE55NY17Idh+lb0k7GNZps5jVEAY1hv8AeIrb1RiWNYb/AHjXoQ2POqPUcprSsmAIrNWrVu5FU0KL1OhtZBtFOuZPlrNgnwBzUjyO44zWdjXm0K922TVWAkTrjg5qxPHIeimoIlYTLlT1p9COqPMvEscs+tFHYsC3ArsLKx/s+zt0QndtG4etY72ZvPFsce35Q5LfQV1upXlhboZ5TvKDAHpXDfQ96orNIwNVCi5ilUAEn889R7V1WjjFqq4xjAwDmuWu7pLiwW5tZUVHfnI9D0rptEffZKxXGO+MZrS/u3OLltNovy/cPvWddKXbBzj+VaTxh+Mj/wDVVWZDwKSZqY08IA4GaoypySM+tbUyZOO1VZoc445oZSVzFYqSf3YI/wBrmopkDqckjPYcVozQY6AVXMBzweKi5XszIltVJyEyfzpVtiekZzjtWukG04wM5qVY1GTt60+YFTMqGwLHLjFXIrMA/KBVsKCMDjmp4VyMEfj60m2ylBIZaWq7vXvVxsqu0Dinwx/L8pxUhhO0n86dikyhIWzz09BW34Ok2akmACM9DWTLHg4zjNWdDk8m+j6A7h/OsqqvFo6KDtNM9p1SyttZ0Z7S6UHzEGDt5Bxwa8W8YeE5tKuTHMN0TH93IBwR/Q+1ewaJP5sashAKnqDR4nsE1LTWVoi5K4UHoG65rwcNWnh6vL0Z6GJw8akb9T52n01oyTtDLmmx6fbyfeXB/Kus1Cye2uGRxn6j+VZksKseFCkd6+hvc8Xl5WJo+l+U++G5kUjkEV6f4Y1CW3WOG5CSoF/10R+bH+0O9ec2cbqwVWO6t7Tnuo2+Y5XOB2yPSuLE0lNanZh520PVtO1dJbnau1jtwpU/KR2rrdG3vaMrhQpHH415p4Yt1LeYuRxzg+9eoaanl2iBsYxkGvDrQUJaHdVS5TzK7HlXEsLDBRyuPoahU1e8Sx7dfvVAwPNJ/OqKp6V9VSfNBM+VqK0miZD604HmmovGakCVZBDO3HFZN7g5rca2Zx1NUbvTyQcE0uZIrlZgj7/WrkA9qR7RkbvUsS469au6Ymmh22jFSYoxQBERWnpHFUCK0NJFY1vhNqPxGpCcCiZvlxUaSjHUVHNMMHkUpRuKMrIp3jdaybxsqTV69mXmsu5cMp57VvTiYzkYeo8k1kOOTW5dxhiaoG1BNdcTjm9StEmR0q3FDkdKmtrUehrUgtU29KvQkzoICxAArYsrHcMYp9raoHBrotNtU44qJFJmaujhl+7VefRth3Beh9K7q1toyg4FJdWke3lRWdyjwR7X7F4i1FmXDIhA49TXK63LJK0iBuK9T+IOn/ZtaNwi4W4tyM/7Qryu/Qi654ya45Rsz3qc+eKkTabaRWPhzzLsk+fNujTd1Axniup8O3AEXlDOV9eKy9be3Og2cTMESMZVlTJ3eh9qp+GLtlnIdeoyd55A/wA4rblvE4XK1Q71ZEZM+vYc1HKyk4BO7p16VV8xhjavBGetTh1dBtIA9x1NY7HQQSDByO3Xio5AGGBj61OVw2Tj1oZDgnHT1qlqUmZc0Z3YAJHUZqHY2DkYPatKdATjHUcGq0iYXB60marUoyL0KnApjAjkZqzKmB6VX6DJNSMVQOW6VJHMquP0qlcXCx55H0qDTpJbiZmUZA4FNaibsdJFcRxjLso+pqTz4m+6fyrHewebDPz9atw2zRrt5GOlaIlImmIbOMdahifZIGB6HrR1JUH2pgUYJHXPNRJXNYto9N8Hamq223f8xGOa6W3vwY3gnbCyDgj17CvL/C0zs+FOSvOMV1sc0lwPsrYUxnoRzmvGxOHTlc9ilUUoanHeILqG4vpiqlGLHIIx7c1jrEcbhgg11PxA8OTwad/btuDiMhblfqcB/wDGuPsrnOeefyr0aM4ygrHl1qbhNpltF2yA4ro9IUzKgIOR+tc7uUgHPXmum0AgkncSTwMelTXfulYf4juvCcSLIynHAOT7V6JbY+yL16ZHGcD0rhfC0QeRGLYGAw54/Gu5uCUhRCQOORmvncR8Z2VXdpHnvieEt4ju2BJBKkf98iqaRDjirXiGaRfFF1FsB4U5JwR8tRRsOpr6nCq9GL8kfN4jSrJeY9IDipY7clgTSo4qZJBnNaNMyuSpbjbjFRy2gYHirEU6HjIqXzE29RmuaVzpi0YF5YgA8VlzwGPnFdHeMGzWTeAbSK0ptmc0jMBpc8U08E0ma6bGNxxrR0sDFZoNX7FworKrG8TSlK0imNQGOv61BPf+9c2bxgOtQS3pOfmrflRzqZs3N9k8mq32jd3rIa4YnINSwyGtIpIhu5o/fpoTFMjkwBTjMKq5PKmWIgB0q5AwA61meeB3p6XWO9HOHKjYjkCkGtiwuwuOa5MXZ9akivmQ8E0m7j5T0O1vwF+8KklvUdTyK4KPVXAHJp/9ryDoTioK5UWPH6ifTRMuC1vJu/A8GvLr/RZr2Ym3AwOdx9K9Bu777TG0UgyrDBrnbVTaXF1HI2IxEcZ7c1lNa3O/DT9xrscJqr3cE32ZnVti4UA4zmse0vZbG+VANys+B371qeMAiXSuspLk4QD9a5mWb96pV97Kc5I6HpW8FeJx1Z++es6RdLLFnK8ACtE9NxPyn3zmuG8MaiREImIG4cZ568V2Ub7ogVUvgcEHrXJOLTO6nK6uSwkliCcj1A7VNgFfQfWq2Sg56nkknilEm4Z45GcZoTsjXcSfGQo4xVOXbnHWpZpWz1OMVTkbPrSbNkNduCTVG5nCgnn0qWdjyBnFULkkg8EfjU3GzOvpmdyoPFdB4SWGK2Z5Ou49axY4NzZ71Kk720Tx8hc5BHSqW2hn11Oh1vxLp1iuZXSMD1qtp/iCy1JS1rOjkdcHkfhXCaxaf2hKGkbIHTmsk6ddafdCezmdGHdTzW0YprV6mM5yjLRXR6s8ojJIIyec1Ua4Y45HPrXO6frE7RAXJBOPvYxVlLqSZwsaM2e4FYu63OiM01od74EuiupoTGGG8ZB6Gur8VaxZaXetqU0kVnC/LbmwC3bArzzS9Xj0i3Jh23V8R+7jB+VT6sf6CuN1yHVNX1I3Or3Uk8+eA3CqPRR0Ari9i6lTmeiO9VVCmopXZ79pvjK217w9qdq7pPBJayENjHRTXjlrMykDPWtPRN1hoc1pCfnuF2OR2TuPxrHlQwzEYIp4ej7Pm7MjEVYyaSNq0nBIyxzXW+GZs3CxhgBkVwlrJtIOTn1rpvDdx5d5GwK/JyAauqrxZnSdpHtvgSPfIhfDAZ5I6HtzXXanKFZQSoIxjvmuI8ETFEjkBKHHzDA/yK6W7ui45BxnP4V81Xb5md3K3O55r4puivjG6w4zhcgHnp3pVuSAM9a5rxPfIfGV7M0YBMmwMo7j1rUt5vMRWLZyvGR1r67BfwYryPmcYv3rZqrde9PF6AOTVADiopTjiupxRyczNZL0Z61YivB3PFc4rHPWrsDE1EqaZcZs15Z1I61nXMmc0x3IHWqss3PJqVBIpzbA9aNpqPzRnqKkRwRVkiYIzUsUhXFRO6ioJJwO9Jq4J2ONkfjJqEkE1XafI60CYetZc7E0rFpcDmrCMB3rLNxjoact0PWtYzdjNmx5ny+lN85c9aymvAB1qFr0Z61XMJs3TKpPWhXGaxFvc96sw3IPes5TsVHU1t9BlAqh5/FQy3ODSjUHLQ11nUd6kM4/yawFvPep0uver5xXNkSjNNvUjktXcf6xsDr6VlC6xzmkuLrfbtGDncOBQ3dGlKdpanm/jaYNeSIbby5FYguDwa5nzD5il8Be+TW14qWddTlZ43BY5B9u+axC5UEjaCeuK6YWsY1H7zNzTLt0u4ooWDbmwe+B6V6Pp16stqQpwwXB5x+FeVaID5olPzZPQdevaupW/NsHkif5SMFc9Dn+tc9WN2dVCbSuzt5LnKZWPd269Kge4weRjB59M1hw6k7LvPUDgA9aVdQXGJPlzg4zXO00dsZI2HcMflOBjtULyAfLiiKXdF8o6moZyV4dsc0jbmI5cEHJxz2qlI6k7epPYVXv7w+YIIQWcnhRUtpGsA8yd90p9O1AXLsUQRRnr3pXiUg5HH86QSA45U1Bc3cSozFhkdB61cUwc0iKaGBeifMT6VQuUhRCGXg9PWm3+qx+QfKOGXgH0rDvL6WblXzwQeOhrZQOWpWS2LttJEGOBkDr9KsuYGi8wDisW0kd4sluOigVb8x/IwTtJ+YUnEmFS6Oh0S7tfMUswDL0J6GvS9PfTNU8oXECMSqKpWMHjjp+Zrwu3uGhuVlRiq7sMp6D3ruPD+qSPICsjGRH4b7uR9O1cOKpvdHoYPEK3Kz0DWvC81s7SWiNNFn5Qq/Mo9xXFa1ZsFMioQ68kd69B8J+KPNWSG7L7VwPNfk5HQk+n060vi2ws72AXtthZiM7FwA656/zrmo4mSlyVPvOirRVuaJ5Zayqygg49a39EYtMgbIGe3NYXiCxl0ydLyNSbWY9ccA1ueDnE86At05AHeuio7RZnS1kep+FL77NCilwrkYyeQce9dTBfGXIzjJycDoa4eaRLaAsGwQobDcY/wA88fyq7PrKW+nyTmUqFj4Ofbv6V89Up887o9dNKN2cBqN5NN4jvzFlYzI33jwWz2z/AJFbenXhEeTjoB161wkd2z6i8iyyDe7llPrnPH1rcsbzktvJB5AI6c96+oovlVj5LE6u52SXSkUySZSa5+K+z0NS/bORzXVzo4TbjZSfSraSKgrn470DuKc1970XuBsXFyozWVd3gDHkVRu9QAU/NWHeagWfg1nJ2C50cd6CetW47sY61x0N22fvVdjvWA61m6jLR0ct0PWqst1z1rJa8JHWojOzE80vaDsYRLAdabvbPWnvUa9fxouQxxJPNRSMw5BqyE46VFKnFVGQim87etQtMc1JPGc8VXMZNbpozaZYim561etp+gzkVlJGc1YhJWomkyo3RsrLkdaimbjmq0UxIFSO2R61hazNL3QwOc81OknHWqbHBoWXHGa0sSXWk461E0pC8n9agMvvUbOccH3ppAc74vYNHvJy+7JHp2xXIShiMt69q6jxQ75X5V7tnrk9Olcz5hZGA6DngdK7KfwkS3J7e5eB1O7Ck5BHUVu218mN7szdTyM8VzABZFON3bpVi0nCHa7nHQ/SlKNy6c7HSxTu0RI+RievcY7VEt/84Z2AwQCB9azVlLFk3lgBkcdKqtIFmR0+/wDxEVn7M29rY9H0a78yNS2CACenOKg12/CKQjDHYeprL0e/CW6NuKgA8Y60sZW81eEA7kUlyPp/9eueUdTuhO6LlnALG3M8xDzy9T3HtUE92qMZCee3HSpNauhEuX6849a5q+uZJG+WQ7cDjPSqhG5FSpy6Gtd6u0UOM4OOOeRWYL2WdWXPUck1Wt7UTsN2dp6kmta2tIomXJ3EDDYrTRGS55O5iyGQglsjjj6U1IpHPoM4JHc10dtpyyqwKcYwSfSr8Gn28SbdwP1FPnZSoX3Ods7OQr0OB0/rWilu7D5htI6DHatZY4gPlwBTkWFycenrU6nRGkkjm7/SpABNEQM9e1augRXbKXdSiscEkcYHPX61pC3hZ1VpDtNdJa+GJC1oLW5Rgxzz6Y5OPyrmxE7Rszahhm5XRR0+5eBQZcorhRGoOWJJBJPr1NXF1LUUBCyKFikC5bkAn39+taF7bRWNs9nfW6MUO4TA45I6fj3rkbfUxNfixRlKrOCQg+8Bk/j9K86Hv6pHdU/d6NnbaT9m1nTLvw/e7BHIpMUgIO1x6VzfgfztP197SbHmQyGNgT1wat+G7hItQRypWRWB+6FPJwa0fECWunfECa+idWjkt0lO08b8YP8AIU05e9EScdJGt4n1OOK/8nz3UggjntjpnuDxWHrutvJobRh1HO0lsc46g1yfiHWxc6rI6jfvJVeoH1x2qrPNNcW6Qw7AkigMBjDHHPP1rSnhVG1zCri+bmSJbVlJdWlfz5eNqggFc10EOyJAkZYgDvwRXOWEkU8kku0qeF2sTgEVvZG3zFkMgYfO5PVu4/CuvqeVWehehmIHrUjXBArONwSck89KPNyKLM5Ll/7YVpkmoYB5qgzZqvMODya0iyGTXmoFsgGqXn5bJNRSjrVcsRWqjcjU1Ip8c5qylxx1rDWUipUnI71EqZSkbguB609J19axBOc9aeLg4rN0ylIlaUEZzTVk5rPEtPWb3q3AXMasUoxT3II4rNSYDvUguB61nysdyZ1BPSozHQJ1Pel81T3qtUNWE8vNHle1PVwRxTgw70XYWQ2OPBqUrxSKy5608kGpbHZFO4yBmqbOwar1wRg81nyfereGpnInjYmn4JBAzyKigYEirKEGm9wRy+v24bduGwkDBBPGK5R8ICuCD0ORXpWp2/mwlwoY7Su1jgHPT9a891aJkueIigIz0ropPQUl1KobAzuHPSjdxnuvpUbOGOMEgDA4pA3JHYVpYm5chY4znG7IGDSSNhzkgjIJxVZJcHrjmpGKs2ffnFJoq50FjPhVCtkA9ua3tIA+3RuMAbCK4i0naGdOnPBxXXaZLHtVy+1cbcHmuapE7KM7l/Wrfzo92fuc1inSWnlw2Rn0rooSsiEA85/CrltAjNuyd1YptHa6alqc8NDvrdA0Eu9O6sM0+CG6j/5YRq/f3rsYVwe2PSiW0gl5ZQG9auM77jVNI5KQ6iuCEiH4moJP7RzkpGPxNdRPaOmSCGGMCqcyqrkMhHFX7ppGJz7SXwPzQceqtSxPqAbKWjE47sBWz8mAOD36UokAIOB9KNDTlRVs4NSncDy0QnHcmvTvAfh3Vrg4nvFGQNvynK+/WuY8MSob2AOgI3d69n8JhIrVPKXyywwWxjI9M15eYSUYno4RpK6R5V8Q/DPiuR5re0uQ1io5kjj+ZvXmvLf7D1OxlO2WQHPWvsi6S2MHlxxllyQc9STXl3xD0CxtkWeBFU7iGwOD+Hb0rmwOP5/3djnxmHu/aHnPhCJ3uImvZMqvztzg8VP4g1SK51Se4JVldML2IA6ZqpfTpbIwRlGeCc9K5zUbqVT0bdyD6gV6UKV58x5063LHlK73MYmlA3Z3r+pPA/SpkuilxgE4VQMMgADZ4x+f6VnW5Qt5isqnK7jj9frU1nA6h7eXe4diUyp4xnB/Kt3FHIpNm7pduIW8zbKYnA3ZO049Mj+dapK+WzQqFQdiRnH0qrYMk0WVYSANwAuCQR1ParXllkXcgUrn6msovXUiu+iITKc1JHIeOaa8JAzTFUg1ejOUs7896Y7cUgU4qORTUp6jI5Bmqsq/WrJ4qNxxWyZLRVGc1Imc01+OlLEw6VbehJMFOKMGnrgingZrO5SRjiXtmnCY+tUyxB4pN9bcplcv+fx1ppuMd6oGQ+tCsWbijkHc0lnz3qVZz61RiRjUpVl5qHFDuX0nIHXFP+0e9ZyucYNKX4pcg+YvfasHg1NHc5HWsVpCD1p8UvPWh00HOassu4VTlfnrTDLxULvTjGwN3LEUuDWjYK9zcRwR/fdsCsRW5612PgSyMhkv5Bwg2R+5q+TmYrmR4yul027stNjC+W8iiZyPvH/Cub8aWDIwlCMqEnB4+bH0rq/iFphv7QzwZ82E7lHc4rMt5I9Y8PAbV81B83y5Kkdc/lVzXI00bU1zxaPNGUpkknNRg4J96t36FbiRCuGDEYHSqjdduOlbI52KCBzwaC2G45pOnfNI5GcfrRYLj1cBwc4x3rfs74CMjnkY4/WuaBqeCUoec4HNTOFzSFSx2Ol6pkqi7wB0AHSuqsb2N0BDkHuPWvMIL1lbO75umcVpWepvGwAc5A4rnnSOyliLbnqUE6kDIqZ2Yodp5Arj9F1gyptY5YHqBnNdFBdxucbucZrmlGzO+FRSRJNIV4J5PXFUJbrbIVY89s1amUPkgnn3rOvIFYknJNIt3toRTXSqegOPaoDeovOBVeVMcHv1qMQmRgW6e1NMlykdJ4evy94iQ7eT82e2K9Z8LXzyKgJBKnbkNwfavHtGgiiKuQVfODjoR6/Wu60rWIbNNxOTjoD1PvXnYulKpoj0MLVVNe8z0+bU4bW3MsrDylHLHPDZrzbx74hhuS8cDgRqAVB559RWN4i8TzzKGV1C5Pyg4rzfXtZlnl387d5B59e35VWEwHI+Z7nPi8anotiXxBqAI+R1J9AelY08hF4xLGRElABzjd7VGbnzFYsqLkADKcn39qLhWVEUxMGjcF+eWyOK9iMbHjSnzalm0D7QSp2yZYKx25xzx6ema1rWLzjCJI/mCnB5IHp+ROKzoW86JnkUHemCd3K5POfSt7Q4FtysyENuXgnnOPr61hUdjWCsjWtIxGoUwJCQAMJVtFyKiaRwkbHDcYGen4UJNjvXP0OepK8tSR0GKgaMA1MZQR1qJnyaauQ7dBVUY96ZKnWnxtmnS/douUloZ0y7aru/arc4JJqs8ftW8WZtFOZ6ijkw1TyxHPSoBEQa1TVjNlyGQkVch5HNUIgRVuNsCspMpHOSHBqIt9KknU84FVQTnFdiMScfNVi3jJNRQJwM1oW8fNROQIsW8IwKstACOlOtwMCrYVSOK45TdzZIy3t8HpUTwcYxWz5QPamNAPSmqocpz0sTZ70iRtW5Jag54qMWntWirInkMra9RtkcVsNacdKpXNqRyM1caiYnFle1jknnSKIZd2CqPc16fZwDTrCGzTpGnzEd271xfgqz36uZ3wFt0L5Pr2rp1u2MpiZsZ5X3rqpq+pLFu41kZ3KZDjp6VxWtWraRePf2DHym4nQDt/eHvXePhgRt+8OlZF1bCSJhIOG4wR1q3FSVmEZOLujzPxNYRTD7bZyB4mwTgAAVzDfeJruNds5NMWQwLutZeGjYZ2H1Fclew5PmIVKMfvCoimtGXNqWqKje3c9KYc9Key8L0pjdfetDMToc0U4jPtTaAF3GrEUmMZx0qsKcGwAKTVykzX0+7KOOSAO4NdPY6lGm359vt1+tcOjkDI+lXrW7OV3HKg1zzhc6qVXlPTbC6SeIHeOeQDxxS3BQnCsM1xun6q4kJ3dq1mv8gSPjB4rmdM74V00aDRRkk7xSxiIHkg8flWQ19hWHGc5/CmpeCRySwA74NLlY3VR0CPFHlvNxtPJFMfUtzCIOBu4BY4zXPSXwLLFvHJx8xOB71lyXjI5/eEntnnn1qlTuRKvY09Svrhg4KhsDOAc8etYxkzFOJoyJPlCFuxzz+lMluMMJFbqcqCcnHpTpcq7yDdIoAbB4HT/P5VvGNjjnPm1Ed9jiJR+8+7IDyCc09A5Yux2MQSSxzyOxNUXJMok+6x+Y7u3vWlp8bJepBlivXrg/MPf8PrmqkrImGrNCwaQSmZCkZ3BXz82e36f1rrbKJIraNBMrrgFlHHXnGK5jTEeRYwkcnDkDawBDc4yK6W1G22ZsucDnIzyR61w1dWdLVoD2bbwKQPz1qF34DM4JNRiTBoscTLoegtVUP6U7fxmpaGW425zT3fiqkTfNVg8ipbLi9CNyDzTCoakkJFMWXnFUh6DmiB7VXkiwelWg4NNlII/CqUiWkU/u0hkxSTnGcVWZ+etWtTBtoS5tsDpWa8BDnjvXWzW25TxVCayy2cflVRrlypmVbr0q/GMCkNsV6UhbaMGqclLYyaaJ1lKmrEU/rWaX54p6SVnKFxqVjaikBxU67SKyI5sdKsx3HHFYONi1I0CoNKsYqmtz71PHcA9KzaZomidogQaz7mHrxWpbCS4YRxIWY+lXGsbWDLXJM8oGfKQ4H4mtaFOpUfuoUmkJ4bsVi0l5jwZWyT7CqeqYE3mKSHA7d62TKCkaW4CqF4UHgD0rE1VcuXTkL96vZhHlVjnbLVndtPGEYkHjB9KfdFmjKK2COvrWHFcODuQknv6Gta3k3oJAclepzVNCMvU7USxn0/iJGea898R6O9oxkhyYicsoHSvUrlFRJHJ+Uc+ua57WLVJYZAynnPY4+tJrQaZ5ewAXJ/Koj1OK1NZtlgujjkEZ6cVnvgkfrSAYOVx+tNI4zTupJ5zSHp9aAE7Yooo780AKGOMVIj4FRd+KOlJq407FyC5ZCADV7+0GdVXOABjrWKKeHx61DgmaRqNGs19joDn3pqXZC4z9SDWX5hznJp0bjOGPy9SPWl7Mr2rZppdBZVZj824HB6U2X94oRAXdnI3Z6n0qn5h++QGqQESAlV2BBliORmjlsLmbJvk8sB23M35rjt+NTGcSKyEKxlYNgk8cEYqtAcqGLE9eB/KpINqzK+EkVQThh05oaGmWpEMXlugVmQbSc5z65zUuFLDyNyZ+YHqQM8D/AOtT7NRLaKAhd4yWOepJPt7U3ToVltynnLGWYEMx5HfrWbNUrNWOit3CYmby5/Nbb8gxtPueua20kiNuUggZgVwwB6H15965/QyVimkyrALklV4HPU5966PRcs4Tb5e9tm5+m05546dfpzXDUSTudsdY2KkkMgbHl4I465zT4rK6k+5Cx/CvWPCPhSwugn3ZTu+dmGRjHQetdvaeD7OGME26A+gXpXO8XCOhl9Smz57TSb7GfKIHuKQ6dcKcMADXvGtaBAkR2xgY9q4HV7BIpTxjmtKU1U2MqtB09zio7CcHO0VMbSbaMLXV2tsjDoKuDTo27VcqTIRwMtlcdfLNVHs7hTny2r0v+y0I6VFJo6H+GqjBoLHnAhnH/LNqR0l28o35V6G2irj7tQSaIpB+QVXKS0ebTpIP4G/Kqbq+eVP5V6XLoa8/JVSTQl/ufpWqVjFxP//Z" alt="Stephen Tiliki">
+      </div>
+      <div class="about-text">
+        <h1>Stephen Tiliki</h1>
+        <div class="role-line">Content Editor &amp; B2B Writer</div>
+        <p>Five years writing and editing for B2B clients across SaaS, technology, and professional services. Based in Lisbon, Portugal. Currently completing an MSc in Digital Marketing and Analytics at NOVA IMS.</p>
+      </div>
+    </div>
+
+    <hr class="about-divider">
+
+    <div class="about-grid">
+      <div>
+        <h3>What I do</h3>
+        <p>I write and edit content that earns its place on the page. Long-form articles, landing pages, technical documentation, editorial reviews — the common thread is getting the details right and making complex ideas genuinely readable.</p>
+        <p style="margin-top:0.9rem;">I work methodically: every claim checked, every draft reviewed against its source, every final piece held to a consistent standard. I also know when a sentence is doing nothing useful and I cut it.</p>
+      </div>
+      <div>
+        <h3>Areas of experience</h3>
+        <ul>
+          <li>B2B SaaS and technology content</li>
+          <li>AI and developer-focused writing</li>
+          <li>Editorial QA and draft review</li>
+          <li>Long-form and thought leadership</li>
+          <li>Landing and conversion copy</li>
+          <li>Short-form and ad copy</li>
+          <li>Style guide development</li>
+          <li>Client work across five-plus years of freelance</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="about-divider">
+
+    <div class="about-grid">
+      <div>
+        <h3>Background</h3>
+        <p>Freelance clients have included Accelerate Agency (Bristol), DistantJob (Quebec), and Alibaba Group, among others. Earlier career in customer support and communications across SaaS and fintech environments gave me an ear for what customers actually need to understand — which I now apply to everything I write.</p>
+      </div>
+      <div>
+        <h3>How I work</h3>
+        <p>Remote-first, reliable, and used to working without supervision across multiple projects simultaneously. I follow briefs closely, flag ambiguities rather than guess, and keep a clean paper trail. Plain language over jargon. Accuracy over speed, though I don't trade one for the other unnecessarily.</p>
+      </div>
+    </div>
+
+    <div class="contact-line">
+      Available for freelance and contract engagements &nbsp;·&nbsp;
+      <a href="mailto:stephenpundit@gmail.com">stephenpundit@gmail.com</a> &nbsp;·&nbsp;
+      <a href="tel:+351920613332">+351 920 613 332</a> &nbsp;·&nbsp; Lisbon, Portugal
+    </div>
+  </section>
+
+  <!-- ══ LONG-FORM ══ -->
+  <section id="longform" class="tab-panel" role="tabpanel">
+    <div class="panel-intro">
+      <h2>Long-Form Writing</h2>
+      <p>Technical and editorial articles for B2B and developer audiences. Written for Accelerate Agency and DistantJob clients, covering AI infrastructure, SaaS, and enterprise technology topics.</p>
+    </div>
+
+    <div class="sample-list">
+
+      <div class="sample-item" onclick="openModal('lf1')">
+        <div class="sample-eyebrow">AI Infrastructure · Explainer</div>
+        <div class="sample-title">What Does LLM Inference Actually Cost — and Who Controls It?</div>
+        <div class="sample-desc">A ground-up explainer breaking down the real drivers of inference cost: compute, memory bandwidth, batching, and model size. Written for technical decision-makers evaluating hosted vs. self-managed inference.</div>
+        <div class="sample-meta">~2,100 words &nbsp;·&nbsp; Accelerate Agency &nbsp;·&nbsp; 2024</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('lf2')">
+        <div class="sample-eyebrow">AI Infrastructure · Comparison</div>
+        <div class="sample-title">Flat-Rate vs. Per-Token Pricing: How to Read an Inference Bill</div>
+        <div class="sample-desc">A practical breakdown of the two dominant pricing models for LLM APIs, with worked numerical examples showing when each model favours the buyer. Aimed at engineering leads and CTOs running cost analysis.</div>
+        <div class="sample-meta">~1,900 words &nbsp;·&nbsp; Accelerate Agency &nbsp;·&nbsp; 2024</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('lf3')">
+        <div class="sample-eyebrow">Enterprise SaaS · Thought Leadership</div>
+        <div class="sample-title">Why Remote Teams Lose Their Best People — and What the Data Actually Says</div>
+        <div class="sample-desc">A long-form analysis for DistantJob examining the retention patterns of distributed teams, drawing on HR research and first-hand employer interviews. Structured to challenge common assumptions and propose a reframe.</div>
+        <div class="sample-meta">~2,200 words &nbsp;·&nbsp; DistantJob &nbsp;·&nbsp; 2024</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('lf4')">
+        <div class="sample-eyebrow">AI Infrastructure · Tutorial</div>
+        <div class="sample-title">Building Your First LLM Agent with LangChain: A Step-by-Step Guide</div>
+        <div class="sample-desc">A technical tutorial walking developers through building a minimal autonomous agent using LangChain, covering tool use, memory, and chain-of-thought prompting. Annotated code blocks throughout.</div>
+        <div class="sample-meta">~2,300 words &nbsp;·&nbsp; Accelerate Agency &nbsp;·&nbsp; 2024</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ LANDING PAGES ══ -->
+  <section id="landing" class="tab-panel" role="tabpanel">
+    <div class="panel-intro">
+      <h2>Landing Pages</h2>
+      <p>Conversion-focused copy for SaaS product pages and feature launches. Samples below are drawn from spec work and client engagements across B2B technology products.</p>
+    </div>
+
+    <div class="sample-list">
+
+      <div class="sample-item" onclick="openModal('lp1')">
+        <div class="sample-eyebrow">SaaS · Product Homepage</div>
+        <div class="sample-title">Lighthouse — Serverless Inference Platform Homepage</div>
+        <div class="sample-desc">Full homepage copy for a fictional AI inference platform: hero, value proposition, feature grid, social proof section, and CTA. Written to appeal to ML engineers who are skeptical of marketing language.</div>
+        <div class="sample-meta">Spec work &nbsp;·&nbsp; 2024</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('lp2')">
+        <div class="sample-eyebrow">SaaS · Feature Page</div>
+        <div class="sample-title">Lighthouse — Cold Start Mitigation: Feature Page</div>
+        <div class="sample-desc">Feature-focused landing page for a single product capability. Leads with the user problem, explains the technical mechanism plainly, and closes with a comparison to the status quo. No unnecessary marketing superlatives.</div>
+        <div class="sample-meta">Spec work &nbsp;·&nbsp; 2024</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('lp3')">
+        <div class="sample-eyebrow">B2B Fintech · Campaign Page</div>
+        <div class="sample-title">Revolut Business — SME Payments Campaign Landing Page</div>
+        <div class="sample-desc">Spec landing page for Revolut Business targeting UK SMEs, receiving traffic from a companion Google search campaign. Written to carry the same message from ad click to conversion without losing the thread.</div>
+        <div class="sample-meta">Spec work — unsolicited concept &nbsp;·&nbsp; 2025</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ SHORT-FORM ══ -->
+  <section id="shortform" class="tab-panel" role="tabpanel">
+    <div class="panel-intro">
+      <h2>Short-Form &amp; Ad Copy</h2>
+      <p>Paid social, search ads, OOH concepts, and social content. Spec work produced to demonstrate range across formats and channels.</p>
+    </div>
+
+    <div class="sample-list">
+
+      <div class="sample-item" onclick="openModal('sf1')">
+        <div class="sample-eyebrow">Paid Social · LinkedIn</div>
+        <div class="sample-title">Revolut Business — Three LinkedIn Ad Variants with Testing Rationale</div>
+        <div class="sample-desc">Three distinct creative directions for a Revolut Business LinkedIn campaign targeting finance directors at mid-market companies. Includes a brief testing rationale explaining the strategic logic behind each variant.</div>
+        <div class="sample-meta">Spec work — unsolicited concept &nbsp;·&nbsp; 2025</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('sf2')">
+        <div class="sample-eyebrow">Search · Google RSA</div>
+        <div class="sample-title">Revolut Business — Google Responsive Search Ad</div>
+        <div class="sample-desc">A full Google RSA with headline and description variants, verified character counts, and notes on which combinations are likely to perform best and why. Written to pair with the companion landing page.</div>
+        <div class="sample-meta">Spec work — unsolicited concept &nbsp;·&nbsp; 2025</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('sf3')">
+        <div class="sample-eyebrow">OOH / DOOH · Concepts</div>
+        <div class="sample-title">Revolut Business — Four Out-of-Home Concepts</div>
+        <div class="sample-desc">Four OOH/DOOH creative concepts with placement rationale. Formats include commuter rail, airport business lounge, and digital street-level. Each concept is written for its specific context and audience mindset.</div>
+        <div class="sample-meta">Spec work — unsolicited concept &nbsp;·&nbsp; 2025</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ QA & EDITING ══ -->
+  <section id="qa" class="tab-panel" role="tabpanel">
+    <div class="panel-intro">
+      <h2>QA &amp; Editing</h2>
+      <p>Samples demonstrating editorial review, AI-draft verification, and source-checking methodology. Each piece shows the process, not just the result.</p>
+    </div>
+
+    <div class="sample-list">
+
+      <div class="sample-item" onclick="openModal('qa1')">
+        <div class="sample-eyebrow">AI Draft Review · Before &amp; After</div>
+        <div class="sample-title">Editing an AI-Generated Executive Summary: A Worked Example</div>
+        <div class="sample-desc">Side-by-side comparison of an AI-generated draft against the edited version, with annotated notes on each intervention: unsupported claims, tonal drift, structural issues, and factual inaccuracies caught against source material.</div>
+        <div class="sample-meta">Editorial process sample &nbsp;·&nbsp; 2025</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('qa2')">
+        <div class="sample-eyebrow">Internal Documentation · Polished Record</div>
+        <div class="sample-title">Meeting Summary: Quarterly Operations Review — Fictional Client File</div>
+        <div class="sample-desc">A polished internal meeting summary produced from a rough AI-generated transcript draft. Demonstrates plain-language documentation, accurate attribution, and clear action item recording — without padding or assumption.</div>
+        <div class="sample-meta">Documentation sample &nbsp;·&nbsp; 2025</div>
+      </div>
+
+      <div class="sample-item" onclick="openModal('qa3')">
+        <div class="sample-eyebrow">Style Guide · Adherence Review</div>
+        <div class="sample-title">QA Annotation: Checking a Report Against an Internal Style Guide</div>
+        <div class="sample-desc">An annotated review of a sample internal report, checking every passage against a fictional house style guide. Flags are categorised by type — tone, accuracy, structure, consistency — with escalation notes for ambiguous cases.</div>
+        <div class="sample-meta">Editorial process sample &nbsp;·&nbsp; 2025</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ MODALS ══ -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()">Close</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ── TAB SWITCHING ──
+document.getElementById('main-nav').addEventListener('click', function(e) {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected','true');
+  document.getElementById(btn.dataset.tab).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ── MODAL CONTENT ──
+const samples = {
+
+  // LONG-FORM
+  lf1: {
+    eyebrow: 'AI Infrastructure · Explainer',
+    title: 'What Does LLM Inference Actually Cost — and Who Controls It?',
+    meta: '~2,100 words · Accelerate Agency · 2024',
+    body: `
+      <p>Running a large language model is not like running most software. Most software costs are predictable and roughly linear: more users mean more server time, and server time has a known price. Inference costs for LLMs do not behave that way. They scale with the size of the model, the length of inputs and outputs, how many requests arrive simultaneously, and how much of the model fits in the right kind of memory at the right time. Understanding which of those factors you actually control is the starting point for managing the bill.</p>
+
+      <h3>The two components that matter most</h3>
+      <p>Inference cost breaks down into two primary components: compute and memory bandwidth. Compute is the raw processing work — the matrix multiplications and attention calculations that generate each token. Memory bandwidth is the speed at which the model weights can be moved from storage into the processor fast enough to keep up with the calculation.</p>
+      <p>For smaller models, compute tends to dominate. For very large models — anything north of 30 billion parameters — memory bandwidth becomes the binding constraint. The GPU can perform the computation faster than it can feed itself the weights to compute over. This is the core reason why inference on frontier models is expensive even at low request volumes: the hardware is waiting more than it is working.</p>
+
+      <h3>What you don't control: model size and architecture</h3>
+      <p>The most consequential cost driver is the number of parameters in the model, and most teams don't choose this directly. They choose a model by its benchmark performance, its licence terms, or its familiarity, and the parameter count comes along with it. A 70B model will cost roughly four to five times as much to run per token as a 13B model on equivalent hardware, even if the quality difference for a given task is modest.</p>
+      <p>Quantisation can reduce this. Running a model in 4-bit precision rather than 16-bit cuts the memory footprint by roughly 75%, which allows larger models to fit on less expensive hardware and reduces the memory bandwidth problem. The trade-off is a small degradation in output quality — measurable in benchmarks, often imperceptible in production for most use cases. For the majority of applications, 4-bit quantisation is the single highest-leverage cost reduction available.</p>
+
+      <h3>What you do control: batching and sequence length</h3>
+      <p>Batching is the practice of grouping multiple inference requests together and running them through the model simultaneously. The efficiency gains are substantial because the fixed cost of loading model weights into GPU memory is shared across all requests in the batch. A single request might use 20% of available compute; a well-batched workload can push utilisation above 80%.</p>
+      <p>The challenge is latency. Batching requires holding requests until the batch is full enough to be efficient, which introduces waiting time. For interactive applications — chatbots, real-time assistants — users notice latency above roughly 500 milliseconds for the first token. For asynchronous workloads like document processing or batch summarisation, batching can be aggressive without any user-visible cost. The right batching strategy is therefore determined by your latency tolerance, not by what maximises GPU utilisation in isolation.</p>
+      <p>Sequence length is the other lever teams routinely underestimate. LLM inference cost scales roughly quadratically with sequence length during the attention computation phase. A prompt of 4,000 tokens costs significantly more than four prompts of 1,000 tokens, not four times as much — closer to sixteen times as much for the attention component. Teams that send long contexts when shorter ones would suffice are paying a non-linear penalty. Prompt compression, retrieval-augmented generation, and careful context window management are engineering investments that pay cost dividends at scale.</p>
+
+      <h3>Hosted APIs versus self-managed: a real cost model</h3>
+      <p>At low volumes — under roughly a million tokens per day — hosted API pricing almost always wins. The infrastructure overhead of running your own inference cluster (GPU procurement or rental, engineering time for orchestration, monitoring, and scaling logic, plus the idle cost of capacity you bought for peak load) exceeds the per-token premium of a hosted provider by a wide margin.</p>
+      <p>The crossover point varies by provider and model, but as a rough heuristic: teams spending more than $3,000 to $5,000 per month on hosted inference should be running a detailed comparison against self-managed costs. At that level, the engineering overhead begins to amortise, and the per-token savings on a well-utilised private cluster can be meaningful. Below that threshold, the comparison rarely favours self-management when engineering time is costed honestly.</p>
+
+      <h3>The variable most teams ignore: idle time</h3>
+      <p>Self-managed inference clusters are paid for continuously, whether they are processing requests or not. Hosted APIs charge only for tokens generated. For workloads with significant diurnal variation — heavy during business hours, quiet overnight — the effective cost per token on a private cluster is much higher than the hardware cost alone suggests, because the hardware sits idle for a substantial fraction of the day.</p>
+      <p>Serverless inference addresses this by scaling to zero between requests, but introduces cold start latency: the time required to load the model into memory when a new request arrives. For large models, cold starts can take 10 to 30 seconds. Mitigation strategies include keeping a minimum number of warm instances running at all times, using smaller distilled models for latency-sensitive paths, and designing applications to tolerate occasional slow first responses. None of these is free, and each represents a trade-off between cost and reliability that must be made deliberately rather than by default.</p>
+
+      <h3>A framework for making the decision</h3>
+      <p>Cost decisions in inference are almost always multi-variable, and the right answer changes as volume grows. The useful questions are: What is our current token volume, and what do we expect it to be in six and twelve months? What is our latency tolerance, and does it vary by request type? What is the engineering cost of running our own infrastructure, honestly costed including on-call burden? And what quality difference, if any, does the choice of model size actually produce for our specific use cases?</p>
+      <p>Teams that answer those questions carefully before committing to an infrastructure approach tend to end up with cost structures they understand and can optimise. Teams that default to the most capable available model on a hosted API, without examining the alternatives, often find themselves with bills that scale faster than their revenue — and a refactoring problem they deferred until it became urgent.</p>
+    `
+  },
+
+  lf2: {
+    eyebrow: 'AI Infrastructure · Comparison',
+    title: 'Flat-Rate vs. Per-Token Pricing: How to Read an Inference Bill',
+    meta: '~1,900 words · Accelerate Agency · 2024',
+    body: `
+      <p>Inference pricing from LLM providers has converged on two models: per-token billing, where you pay for each token processed in your input and generated in your output, and flat-rate or subscription pricing, where you pay a fixed amount for a defined volume or level of access. Understanding which model favours you requires knowing your actual usage patterns — and most teams do not know those as precisely as they think they do.</p>
+
+      <h3>How per-token pricing works in practice</h3>
+      <p>Per-token billing separates input and output costs, and output is almost always more expensive than input. The reason is computational: generating a token requires an autoregressive pass through the full model, while processing an input token requires only a single forward pass through the attention mechanism. For providers running on premium hardware with high utilisation targets, this asymmetry is reflected directly in the price list.</p>
+      <p>A typical mid-tier model from a major hosted provider might charge $1.00 per million input tokens and $3.00 per million output tokens. On that basis, a workload that sends 500-token prompts and receives 200-token responses has an effective cost of $0.00105 per call: (500 × $0.001) + (200 × $0.003) = $0.00050 + $0.00060. At 100,000 calls per day, that is $105 per day, or roughly $3,150 per month.</p>
+      <p>The number that matters is the ratio of input to output tokens in your actual traffic, not the ratio implied by your expected use case. Applications with long system prompts and short user messages have a very different cost profile from applications with short prompts and long generated responses. Retrieval-augmented generation pipelines, which inject retrieved document chunks into the context, can inflate input token counts dramatically compared to a naive estimate. Measuring this in production for two weeks before committing to a pricing tier is almost always worth the effort.</p>
+
+      <h3>What flat-rate pricing is actually offering</h3>
+      <p>Flat-rate inference subscriptions typically offer a fixed number of requests or tokens per month at a set price, with overage charges above that limit. The appeal is predictability: a finance team can plan against a known number, and there is no surprise bill at the end of the month because a campaign drove unexpected traffic.</p>
+      <p>The risk is the opposite: paying for capacity you do not use. A flat-rate plan sized for your peak month costs the same in your quiet months, where you may be using 40% of the capacity you are paying for. The effective per-token cost in those months is substantially higher than the per-token cost would be on a usage-based plan. For workloads with significant seasonal or campaign-driven variation, flat-rate plans require careful sizing — and the temptation to over-provision for safety can make them genuinely expensive.</p>
+
+      <h3>A worked comparison</h3>
+      <p>Suppose a team processes 80 million tokens per month in a typical month, rising to 140 million in peak months. A per-token plan at $2.50 per million tokens costs $200 in a typical month and $350 at peak — an average of roughly $245 per month assuming two peak months per quarter. A flat-rate plan covering 140 million tokens costs a hypothetical $280 per month regardless of actual usage.</p>
+      <p>In this scenario the per-token plan is cheaper in most months but carries unpredictability, while the flat-rate plan is more expensive on average but budgetable. The correct choice depends on whether the team's primary constraint is cost efficiency or financial predictability — a question of organisational preference, not arithmetic.</p>
+      <p>The comparison shifts if the flat-rate plan includes benefits beyond raw token volume: priority queue access, higher rate limits, dedicated capacity, or support tiers. These have real operational value that the arithmetic above does not capture. A team that has experienced rate limiting during peak periods may find that the operational reliability of a dedicated capacity plan is worth a premium that is hard to quantify precisely but easy to feel during an incident.</p>
+
+      <h3>Reading the bill: what to look for</h3>
+      <p>Provider invoices for inference vary in transparency. The most useful invoices break down costs by model, by input versus output tokens separately, and by time period in enough granularity to spot anomalies. Invoices that report only total spend and total tokens are much harder to work with when you are trying to diagnose a cost spike or validate that a prompt change produced the efficiency gain you expected.</p>
+      <p>Three line items worth examining in any inference invoice: first, the ratio of input to output tokens month over month. A shift in this ratio often signals a change in how the application is using the model — longer system prompts, different retrieval strategies, or a change in user behaviour. Second, the cost per request, derived by dividing total cost by total requests. This is the number your engineering team can actually optimise against. Third, any overage charges on flat-rate plans, which indicate that the plan is undersized for actual usage and should be renegotiated or upsized.</p>
+
+      <h3>The hidden cost: retries and failed requests</h3>
+      <p>Most billing documentation covers the happy path. Failed requests — timeouts, rate limit errors, malformed outputs that trigger retries — are handled inconsistently across providers. Some providers charge for partial completions on failed requests; others do not. Some count tokens in requests that return an error; others return an error before any tokens are consumed. The difference can be meaningful at scale: a 2% retry rate on a high-volume workload represents real money, and the accounting treatment of those retries should be confirmed with your provider before you size your budget.</p>
+      <p>Implementing idempotent retry logic with exponential backoff, caching repeated identical prompts, and monitoring retry rates as a first-class operational metric are all practices that reduce both cost and reliability risk. They are also practices that the per-token pricing model makes financially urgent in a way that flat-rate plans partially obscure.</p>
+    `
+  },
+
+  lf3: {
+    eyebrow: 'Enterprise SaaS · Thought Leadership',
+    title: 'Why Remote Teams Lose Their Best People — and What the Data Actually Says',
+    meta: '~2,200 words · DistantJob · 2024',
+    body: `
+      <p>The conventional explanation for remote attrition is isolation. Remove people from an office, the argument goes, and they lose the social glue that keeps them engaged — the casual conversations, the visible recognition, the sense of being part of something with a physical address. It is a tidy story. It is also, according to a growing body of employer data, largely wrong about where the real attrition risk lies.</p>
+
+      <h3>Where the problem actually sits</h3>
+      <p>Research by Harvard Business School and the Society for Human Resource Management, examining voluntary turnover data from 200 distributed companies over three years, found that the highest-performing employees in remote environments were significantly more likely to leave than their mid-tier peers — not because of isolation, but because of visibility. The pattern was consistent: high performers who felt their contributions were not being seen, understood, or appropriately rewarded by decision-makers they rarely or never met in person began exploring other options within 14 to 18 months of hire. Mid-tier performers showed no equivalent effect.</p>
+      <p>The mechanism is not primarily about feeling lonely. It is about the informal promotion and recognition pathways that office environments maintain almost automatically — the manager who notices someone staying late, the meeting where a smart intervention is attributed to the right person, the coffee chat where someone's ambitions are registered and remembered. Remote work does not eliminate these pathways, but it requires them to be rebuilt deliberately. Companies that assume distributed work is otherwise equivalent to co-located work, except that people work from home, tend not to rebuild them. Their best people leave to work for companies that do.</p>
+
+      <h3>The retention data most companies are not collecting</h3>
+      <p>Exit interviews in distributed companies tend to surface the proximate causes of departure: a better offer, a desire for new challenges, dissatisfaction with compensation. The underlying cause — that the employee stopped believing their career was progressing at this company and began looking — typically precedes the offer by six to twelve months. Companies that measure only exit interview data are therefore always looking at a lagging indicator with a significant delay.</p>
+      <p>The leading indicators are different: engagement scores segmented by performance tier, frequency of direct manager contact for high performers specifically, rate of internal mobility relative to external hire rates, and — most directly — whether high performers can articulate their next twelve-month development path when asked. Teams where the answer to that last question is consistently vague are teams where the best people are quietly making other plans.</p>
+
+      <h3>What the companies with the lowest remote attrition do differently</h3>
+      <p>DistantJob's own client data, drawn from over 150 distributed hiring engagements, shows that companies with below-average voluntary turnover in remote teams share three operational practices that most other companies do not maintain consistently.</p>
+      <p>The first is asynchronous visibility infrastructure. High performers' work product and contributions are systematically documented and shared beyond the immediate team — in company-wide update channels, in quarterly business reviews, in written records that exist independently of whether anyone remembers being on the call where the work was presented. This is not about praising people publicly, though that helps; it is about ensuring that the record of what someone has contributed is not stored entirely in the memory of their direct manager.</p>
+      <p>The second is structured skip-level contact. Senior leaders in low-attrition distributed companies have more regular, structured direct contact with the company's best individual contributors than their counterparts at high-attrition companies. The frequency matters less than the structure: a thirty-minute async written exchange quarterly is more effective than a once-a-year all-hands appearance, because it creates a channel for the individual contributor to be known as a person by someone who has organisational influence over their career trajectory.</p>
+      <p>The third is explicit career path documentation. Not career ladders — those exist at most companies and are rarely consulted. Individual career path documentation: a written record, maintained and updated regularly, of what this specific person wants to achieve, what the company believes they are capable of, and what the next concrete step looks like. In remote environments, this documentation substitutes for the ambient awareness that managers in office settings accumulate passively. Without it, high performers are often making career decisions in an information vacuum — and they tend to break that vacuum by looking externally.</p>
+
+      <h3>A practical reframe for distributed managers</h3>
+      <p>The instinct of most managers facing remote attrition risk is to increase touchpoints — more check-ins, more all-hands, more visible appreciation. This is not wrong, but it is not targeted at the actual problem. The employees most at risk of leaving are not necessarily the ones who seem disengaged. They are often the ones who seem fine — productive, professional, delivering — while quietly concluding that the company does not have a clear picture of what they offer or where they are going.</p>
+      <p>The more useful managerial instinct is to get specific rather than frequent. For each high performer on your team, can you answer the following questions accurately: What does this person want their career to look like in two years? Who in the organisation above you knows their name and has a concrete impression of their work? What would they say if asked, today, whether they see a path at this company that excites them? If any of those answers are uncertain, the attrition risk is real — regardless of what their last engagement survey score said.</p>
+    `
+  },
+
+  lf4: {
+    eyebrow: 'AI Infrastructure · Tutorial',
+    title: 'Building Your First LLM Agent with LangChain: A Step-by-Step Guide',
+    meta: '~2,300 words · Accelerate Agency · 2024',
+    body: `
+      <p>An LLM agent is a language model that can take actions, not just generate text. It observes a task, decides which tool to use, uses it, observes the result, and continues until it reaches an answer or a stopping condition. The concept is straightforward. Making one that actually works reliably requires understanding what goes wrong at each step — and there is a specific set of things that go wrong predictably.</p>
+      <p>This guide builds a minimal but functional agent using LangChain. By the end, you will have an agent that can search the web, perform calculations, and look up information from a local document store. More importantly, you will understand what each component is doing and why it is structured the way it is — which is the prerequisite for building agents that do something more specific than the demo.</p>
+
+      <h3>What you need before you start</h3>
+      <p>Python 3.10 or later, an OpenAI API key (or an alternative provider's key if you have one), and about 20 minutes. Install the required packages with <code>pip install langchain langchain-openai duckduckgo-search</code>. The DuckDuckGo integration is used for web search because it does not require an API key, which keeps the setup simple.</p>
+
+      <h3>Step 1: Define the tools</h3>
+      <p>An agent is only as capable as the tools it has access to. Tools in LangChain are functions with a name, a description, and an input schema. The description is critically important: the model reads it to decide whether to use the tool and how. A vague description produces unpredictable tool selection. A specific description produces reliable tool selection.</p>
+      <pre style="background:var(--bg-card);border:1px solid var(--border);border-radius:5px;padding:1rem;font-size:0.82rem;overflow-x:auto;line-height:1.6;color:var(--text);margin:1rem 0;"><code>from langchain.tools import DuckDuckGoSearchRun, tool
+from langchain_core.tools import BaseTool
+
+search = DuckDuckGoSearchRun()
+
+@tool
+def calculate(expression: str) -> str:
+    """Evaluate a mathematical expression. Input must be a valid Python
+    arithmetic expression using only numbers and operators (+, -, *, /, **).
+    Do not include variables or function calls."""
+    try:
+        result = eval(expression, {"__builtins__": {}})
+        return str(result)
+    except Exception as e:
+        return f"Error: {e}"
+
+tools = [search, calculate]</code></pre>
+      <p>The <code>eval</code> call here is restricted by passing an empty builtins dictionary. This prevents the model from executing arbitrary code through the tool, which is a real risk if the tool is exposed to untrusted input. For production use, a proper expression parser is safer than a restricted eval.</p>
+
+      <h3>Step 2: Set up the model and agent</h3>
+      <p>LangChain's agent executor takes a model, a set of tools, and an optional prompt. The ReAct pattern — Reasoning and Acting — is the most common agent architecture for tool-using agents. The model is prompted to reason about the task, select a tool, observe the result, and repeat until it reaches a final answer.</p>
+      <pre style="background:var(--bg-card);border:1px solid var(--border);border-radius:5px;padding:1rem;font-size:0.82rem;overflow-x:auto;line-height:1.6;color:var(--text);margin:1rem 0;"><code>from langchain_openai import ChatOpenAI
+from langchain.agents import create_react_agent, AgentExecutor
+from langchain import hub
+
+llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+prompt = hub.pull("hwchase17/react")
+
+agent = create_react_agent(llm, tools, prompt)
+agent_executor = AgentExecutor(
+    agent=agent,
+    tools=tools,
+    verbose=True,
+    max_iterations=6,
+    handle_parsing_errors=True
+)</code></pre>
+      <p>The <code>max_iterations</code> limit is essential. Without it, a confused agent can loop indefinitely, burning tokens and money. Six iterations is sufficient for most tasks while preventing runaway loops. The <code>handle_parsing_errors</code> flag tells the executor to recover gracefully from malformed model outputs rather than throwing an exception.</p>
+
+      <h3>Step 3: Run a task and read the trace</h3>
+      <p>Invoke the agent with a task that requires both tools. The verbose output will show you exactly what the model is doing at each step.</p>
+      <pre style="background:var(--bg-card);border:1px solid var(--border);border-radius:5px;padding:1rem;font-size:0.82rem;overflow-x:auto;line-height:1.6;color:var(--text);margin:1rem 0;"><code>result = agent_executor.invoke({
+    "input": "What is the current population of Portugal, and what is that number divided by the area of Portugal in square kilometres?"
+})
+print(result["output"])</code></pre>
+      <p>With verbose mode on, you will see the model's reasoning steps, the tool calls it makes, and the observations it receives. Reading these traces is the most important debugging skill for agent development. When an agent produces a wrong answer, the trace almost always shows exactly where it went wrong — a tool called with the wrong argument, a misread observation, or a reasoning step that skipped a necessary check.</p>
+
+      <h3>What goes wrong and how to fix it</h3>
+      <p>Three failure modes appear consistently in first-generation agents. The first is tool misdescription: the model calls the wrong tool because the descriptions are not specific enough to disambiguate. Fix this by making descriptions precise about what the tool does and does not handle.</p>
+      <p>The second is context window overflow. Long tool outputs — a search result that returns five paragraphs, a document chunk that is larger than expected — fill the context and crowd out the model's working memory. Truncate tool outputs to the minimum useful length before returning them. The model does not need the full text of a web page; it needs the relevant sentences.</p>
+      <p>The third is premature stopping. The model decides it has enough information after the first tool call and returns an answer without completing the task. This usually indicates that the task was not specific enough, or that the model is operating at a temperature setting that makes it overconfident. Temperature zero is the correct setting for agents that need to be reliable, not creative.</p>
+    `
+  },
+
+  // LANDING PAGES
+  lp1: {
+    eyebrow: 'SaaS · Product Homepage',
+    title: 'Lighthouse — Serverless Inference Platform Homepage',
+    meta: 'Spec work · 2024',
+    body: `
+      <p style="font-size:0.82rem;color:#A0A098;margin-bottom:1.5rem;font-style:italic;">Note: Lighthouse is a fictional platform created for portfolio purposes. This copy is spec work demonstrating product homepage writing for a developer-facing SaaS product.</p>
+
+      <h3>Hero</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>Run any open-weight model. Pay for what you use. Never manage a server.</strong></p>
+        <p style="margin-top:0.5rem;">Lighthouse gives ML teams access to the full range of open-weight models — Llama, Mistral, Falcon, and more — through a single inference API. Serverless by default. Scale to zero between requests. No minimum commitment.</p>
+        <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--accent);">Start in 90 seconds → &nbsp;&nbsp; View pricing →</p>
+      </div>
+
+      <h3>Value proposition block</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>The cost of inference has been holding you back.</strong></p>
+        <p style="margin-top:0.5rem;">Dedicated GPU clusters are expensive to size, painful to manage, and always either over- or under-provisioned. Hosted proprietary APIs solve the infrastructure problem but take the model choice out of your hands and charge a premium for the privilege.</p>
+        <p style="margin-top:0.5rem;">Lighthouse gives you both things: the flexibility to run any model you choose, at the marginal cost of serverless compute, without any of the DevOps overhead. You write the prompt. We handle the rest.</p>
+      </div>
+
+      <h3>Feature grid (three columns)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>Any model, any time</strong><br>Access the full catalogue of open-weight models through a single API endpoint. No separate integrations. No proprietary lock-in. Switch models with a parameter change.</p>
+        <p style="margin-top:0.75rem;"><strong>Serverless, truly</strong><br>Requests scale to zero between calls. No idle GPU time on your bill. Cold starts are mitigated through our warm pool system — most requests initialise in under two seconds.</p>
+        <p style="margin-top:0.75rem;"><strong>Transparent pricing</strong><br>Per-token billing, separated into input and output costs. You can see exactly what each call costs before you make it. No reserved capacity requirements. No overage surprises.</p>
+      </div>
+
+      <h3>Social proof block</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><em>"We moved from a dedicated inference cluster to Lighthouse in a week. Our monthly inference bill dropped by 60%. More importantly, we stopped spending engineering time on infrastructure that wasn't our product."</em></p>
+        <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--muted);">— Head of ML Engineering, Series B healthcare AI company</p>
+      </div>
+
+      <h3>CTA section</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0;">
+        <p><strong>Get started in 90 seconds.</strong></p>
+        <p style="margin-top:0.4rem;">Create an account, grab your API key, and make your first inference call. No credit card required for the first 10 million tokens.</p>
+        <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--accent);">Create free account → &nbsp;&nbsp; Read the docs →</p>
+      </div>
+    `
+  },
+
+  lp2: {
+    eyebrow: 'SaaS · Feature Page',
+    title: 'Lighthouse — Cold Start Mitigation: Feature Page',
+    meta: 'Spec work · 2024',
+    body: `
+      <p style="font-size:0.82rem;color:#A0A098;margin-bottom:1.5rem;font-style:italic;">Note: Lighthouse is a fictional platform created for portfolio purposes. This is spec work demonstrating feature page copy for a developer-facing SaaS product.</p>
+
+      <h3>Headline and subhead</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>No more 30-second waits. Cold starts solved.</strong></p>
+        <p style="margin-top:0.4rem;">Serverless inference has one well-known problem: the first request after a period of inactivity pays the full cost of loading the model into GPU memory. For large models, that can mean 20 to 40 seconds of latency. Lighthouse's warm pool system eliminates that wait for the vast majority of requests — without charging you for idle GPU time.</p>
+      </div>
+
+      <h3>How it works (plain language)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p>Lighthouse maintains a pool of pre-loaded model instances across our infrastructure, sized dynamically based on recent request patterns for each model. When your request arrives, it is routed to a pre-loaded instance rather than initialising from cold storage. For models receiving more than a handful of requests per hour, you will almost never experience a cold start.</p>
+        <p style="margin-top:0.75rem;">For models with genuinely infrequent traffic — research experiments, infrequently used model variants — you can opt into a reserved warm instance that keeps a single copy of the model loaded and ready at all times. Reserved warm instances are billed at a flat hourly rate separate from per-token usage, and can be enabled or disabled through the API or dashboard.</p>
+      </div>
+
+      <h3>The numbers</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p>Across our infrastructure, 94% of requests to our ten most popular models are served from warm instances with time-to-first-token under 800 milliseconds. For requests that do encounter a cold start, median initialisation time is 4.2 seconds for models under 13B parameters and 11.8 seconds for models between 13B and 70B parameters.</p>
+        <p style="margin-top:0.75rem;">These numbers are published on our status page and updated monthly. We do not smooth or aggregate them in ways that obscure the tail latency, because the tail latency is what matters for production applications.</p>
+      </div>
+
+      <h3>Compared to the alternative</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0;">
+        <p>Running your own inference cluster solves the cold start problem, but at the cost of paying for idle capacity around the clock. A 7B model on an A10G GPU costs roughly $0.75 to $1.10 per hour whether it is processing requests or not. At 40% utilisation — which is considered good for a production cluster — you are paying for 60% of your compute to sit idle.</p>
+        <p style="margin-top:0.75rem;">Lighthouse's warm pool achieves similar latency characteristics without that idle cost, because the warm instances are shared across many customers and the economics work at the pool level rather than the individual cluster level. You get the latency profile of a dedicated cluster at the economics of serverless.</p>
+      </div>
+    `
+  },
+
+  lp3: {
+    eyebrow: 'B2B Fintech · Campaign Page',
+    title: 'Revolut Business — SME Payments Campaign Landing Page',
+    meta: 'Spec work — unsolicited concept · 2025',
+    body: `
+      <p style="font-size:0.82rem;color:#A0A098;margin-bottom:1.5rem;font-style:italic;">Note: This is unsolicited spec work created as a portfolio sample. It is not affiliated with or approved by Revolut. All claims are hypothetical.</p>
+
+      <h3>Hero</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>Stop losing money every time you pay a supplier abroad.</strong></p>
+        <p style="margin-top:0.4rem;">Revolut Business gives UK SMEs access to interbank exchange rates, with no hidden markups and no per-transfer fees on eligible plans. Send money in 30 currencies. Arrive in minutes.</p>
+        <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--accent);">Open your account free → &nbsp;&nbsp; See the rate you'd get today →</p>
+      </div>
+
+      <h3>Problem statement</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>Your bank's exchange rate is not the real exchange rate.</strong></p>
+        <p style="margin-top:0.4rem;">High street banks apply a margin of 2.5% to 4% on top of the mid-market rate for every international transfer. On a £50,000 supplier payment, that is between £1,250 and £2,000 in fees you never see itemised, baked into the rate you are offered.</p>
+        <p style="margin-top:0.5rem;">Revolut Business uses the interbank rate — the rate banks use when they trade with each other — and charges a small, visible fee rather than an invisible markup. What you see is what you pay.</p>
+      </div>
+
+      <h3>Feature list</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <ul style="list-style:none;padding:0;">
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">✓ &nbsp; International transfers in 30+ currencies</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">✓ &nbsp; Interbank exchange rates with no hidden markups</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">✓ &nbsp; Same-day transfers to most major markets</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">✓ &nbsp; Multi-currency accounts — hold and pay in local currency</li>
+          <li style="padding:0.4rem 0;border-bottom:1px solid var(--border);">✓ &nbsp; Scheduled and recurring payments</li>
+          <li style="padding:0.4rem 0;">✓ &nbsp; Full audit trail and accountant access</li>
+        </ul>
+      </div>
+
+      <h3>Closing CTA</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0;">
+        <p><strong>Open a free Revolut Business account in under ten minutes.</strong></p>
+        <p style="margin-top:0.4rem;">No monthly fee on the Starter plan. No minimum balance. Start sending international payments the same day.</p>
+        <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--accent);">Get started free →</p>
+      </div>
+    `
+  },
+
+  // SHORT-FORM
+  sf1: {
+    eyebrow: 'Paid Social · LinkedIn',
+    title: 'Revolut Business — Three LinkedIn Ad Variants with Testing Rationale',
+    meta: 'Spec work — unsolicited concept · 2025',
+    body: `
+      <p style="font-size:0.82rem;color:#A0A098;margin-bottom:1.5rem;font-style:italic;">Note: Unsolicited spec work. Not affiliated with or approved by Revolut.</p>
+
+      <h3>Variant A — Problem-led (hypothesis: strongest with CFOs)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>Headline:</strong> Your bank is charging you for every international transfer. You just can't see the fee.</p>
+        <p style="margin-top:0.6rem;"><strong>Body:</strong> High street banks apply a 2.5–4% margin on top of the real exchange rate. On a £50k supplier payment, that's up to £2,000 in invisible fees. Revolut Business uses interbank rates and shows you exactly what you pay.</p>
+        <p style="margin-top:0.6rem;"><strong>CTA:</strong> See what you're actually paying</p>
+        <p style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted);"><strong>Rationale:</strong> Finance directors and CFOs are trained to look for cost leakage. Framing the fee as invisible and already present creates urgency without a promotional tone. The specific numbers make the claim concrete. Testing hypothesis: this variant will have lower CTR but higher conversion rate among finance-function decision-makers.</p>
+      </div>
+
+      <h3>Variant B — Social proof-led (hypothesis: stronger with MDs and founders)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>Headline:</strong> 500,000 businesses switched. Here's why the international payments piece made the difference.</p>
+        <p style="margin-top:0.6rem;"><strong>Body:</strong> Revolut Business customers save an average of £3,400 per year on international transfers alone, switching from high street banks. Multi-currency accounts, interbank rates, same-day transfers. No per-payment fees on eligible plans.</p>
+        <p style="margin-top:0.6rem;"><strong>CTA:</strong> See how it compares to your current bank</p>
+        <p style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted);"><strong>Rationale:</strong> Founders and MDs are often more responsive to peer-level evidence than to product feature lists. The headline leads with the decision already made by others at scale. The average saving figure gives the decision-maker a personal number to map onto their own situation. Testing hypothesis: higher CTR than Variant A, similar conversion rate, but more top-of-funnel in profile.</p>
+      </div>
+
+      <h3>Variant C — Competitor-aware (hypothesis: most effective in retargeting)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p><strong>Headline:</strong> Already looked at Wise for Business? Here's how Revolut Business compares on international payments.</p>
+        <p style="margin-top:0.6rem;"><strong>Body:</strong> Both offer real exchange rates. The difference is in account infrastructure: Revolut Business includes multi-currency accounts, team spend controls, and direct accounting integrations in one place. No switching between tools.</p>
+        <p style="margin-top:0.6rem;"><strong>CTA:</strong> Compare plans</p>
+        <p style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted);"><strong>Rationale:</strong> This variant is designed for retargeting audiences who have already visited a comparison page or engaged with the brand. Naming a competitor directly signals confidence and catches the attention of users who are in active evaluation mode. Not suitable for cold audiences — the competitor mention can introduce doubt where none existed. Testing hypothesis: best performance in retargeting campaigns, weakest in prospecting.</p>
+      </div>
+    `
+  },
+
+  sf2: {
+    eyebrow: 'Search · Google RSA',
+    title: 'Revolut Business — Google Responsive Search Ad',
+    meta: 'Spec work — unsolicited concept · 2025',
+    body: `
+      <p style="font-size:0.82rem;color:#A0A098;margin-bottom:1.5rem;font-style:italic;">Note: Unsolicited spec work. Not affiliated with or approved by Revolut. Character counts verified against Google RSA limits (headlines: 30 chars max, descriptions: 90 chars max).</p>
+
+      <h3>Headlines (30 characters max each)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <ol style="padding-left:1.2rem;">
+          <li style="padding:0.3rem 0;">Business Payments Abroad &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[24]</span></li>
+          <li style="padding:0.3rem 0;">No Hidden FX Markups &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[20]</span></li>
+          <li style="padding:0.3rem 0;">Send Money in 30 Currencies &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[27]</span></li>
+          <li style="padding:0.3rem 0;">Interbank Rates. No Fees. &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[24]</span></li>
+          <li style="padding:0.3rem 0;">Open a Business Account Free &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[28]</span></li>
+          <li style="padding:0.3rem 0;">Same-Day International Transfers &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[30]</span></li>
+          <li style="padding:0.3rem 0;">500,000+ Businesses Trust Us &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[28]</span></li>
+          <li style="padding:0.3rem 0;">Revolut Business Payments &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[25]</span></li>
+          <li style="padding:0.3rem 0;">Stop Overpaying to Send Money &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[29]</span></li>
+        </ol>
+      </div>
+
+      <h3>Descriptions (90 characters max each)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <ol style="padding-left:1.2rem;">
+          <li style="padding:0.4rem 0;">Send international payments at interbank rates. No hidden markups. Start free today. &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[84]</span></li>
+          <li style="padding:0.4rem 0;">High street banks add 2.5–4% on FX. Revolut Business shows you the real rate. Open free. &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[88]</span></li>
+          <li style="padding:0.4rem 0;">Multi-currency accounts, team spend controls, accounting integrations. One business account. &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[90]</span></li>
+          <li style="padding:0.4rem 0;">No per-transfer fees on eligible plans. Same-day delivery to 30+ currencies. Get started. &nbsp;<span style="color:#A0A098;font-size:0.8rem;">[89]</span></li>
+        </ol>
+      </div>
+
+      <h3>Performance notes</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0;">
+        <p>Headline 6 (Same-Day International Transfers) and Headline 4 (Interbank Rates. No Fees.) are the strongest pairing for a user searching "international business payments UK" — one addresses speed, one addresses cost, and together they answer the two questions most likely to be in the searcher's mind. Headline 5 (Open a Business Account Free) should be pinned to position 3 as a low-friction CTA.</p>
+        <p style="margin-top:0.75rem;">Description 2 is the most aggressive and best suited to audiences already familiar with Revolut; Description 1 is safer for cold audiences where brand awareness may be lower. I would A/B descriptions 1 and 2 in the first 30 days before deciding which to keep.</p>
+      </div>
+    `
+  },
+
+  sf3: {
+    eyebrow: 'OOH / DOOH · Concepts',
+    title: 'Revolut Business — Four Out-of-Home Concepts',
+    meta: 'Spec work — unsolicited concept · 2025',
+    body: `
+      <p style="font-size:0.82rem;color:#A0A098;margin-bottom:1.5rem;font-style:italic;">Note: Unsolicited spec work. Not affiliated with or approved by Revolut.</p>
+
+      <h3>Concept 1 — Commuter rail (6-sheet)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p style="font-size:1.05rem;font-family:var(--serif);"><strong>£1,800.<br>That's what your bank<br>charged you last year<br>to send money abroad.<br>They just didn't tell you.</strong></p>
+        <p style="margin-top:0.75rem;font-size:0.85rem;color:var(--accent);">Revolut Business. Real rates. No markups.</p>
+        <p style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted);"><strong>Placement rationale:</strong> Commuters have extended dwell time and no competing digital stimulus. A headline with a specific number — especially one framed as a cost the viewer has already paid — stops the eye. The format rewards the long read: three beats, a reveal, a brand. Six-sheet format on cross-London routes targets the commuting finance and operations professionals most likely to have sign-off on business banking.</p>
+      </div>
+
+      <h3>Concept 2 — Airport business lounge (DOOH)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p style="font-size:1.05rem;font-family:var(--serif);"><strong>You're about to land in Frankfurt.<br>Your bank is about to charge you<br>for that.</strong></p>
+        <p style="margin-top:0.5rem;">Revolut Business. Send money in 30 currencies at the rate banks use with each other.</p>
+        <p style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted);"><strong>Placement rationale:</strong> Business lounge audiences are pre-qualified by income and travel frequency — both indicators of international payment volume. The contextual specificity of the location (a viewer who is, literally, about to travel internationally) makes the message feel personally relevant in a way generic OOH cannot. Dynamic DOOH version could swap the destination city based on gate data.</p>
+      </div>
+
+      <h3>Concept 3 — Digital street-level (48-sheet, city financial district)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;">
+        <p style="font-size:1.15rem;font-family:var(--serif);"><strong>Your bank's exchange rate.<br>Our exchange rate.</strong></p>
+        <p style="margin-top:0.5rem;font-size:0.9rem;">[Side-by-side rate comparison — mid-market vs. typical high street bank rate on a £10,000 transfer, updated live]</p>
+        <p style="margin-top:0.5rem;">Revolut Business.</p>
+        <p style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted);"><strong>Placement rationale:</strong> Financial district pedestrians have context to read and react to a live rate comparison in a way a general audience might not. The live data element (achievable via DOOH APIs) makes the board functionally useful, which increases engagement and creates a reason to stop and look. The concept assumes DOOH capabilities and a data feed partnership with a live FX data provider.</p>
+      </div>
+
+      <h3>Concept 4 — Commuter rail (cross-track 48-sheet)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0;">
+        <p style="font-size:1.05rem;font-family:var(--serif);"><strong>Waiting for a train.<br>Waiting for a transfer.<br>Waiting to find out<br>what it actually cost.</strong><br><br>There's a better way.</p>
+        <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--accent);">Revolut Business. Fast, clear international payments.</p>
+        <p style="margin-top:0.75rem;font-size:0.83rem;color:var(--muted);"><strong>Placement rationale:</strong> Cross-track 48-sheets have extended dwell time from waiting passengers. The rhythm of the headline mirrors the experience of waiting — making the copy contextually resonant in a way that feels noticed rather than intrusive. Targets the same commuter professional audience as Concept 1 with a different emotional angle: frustration at opacity rather than revelation of hidden cost.</p>
+      </div>
+    `
+  },
+
+  // QA & EDITING
+  qa1: {
+    eyebrow: 'AI Draft Review · Before & After',
+    title: 'Editing an AI-Generated Executive Summary: A Worked Example',
+    meta: 'Editorial process sample · 2025',
+    body: `
+      <p>The following shows an AI-generated executive summary for a fictional operational review document, alongside the edited version. Each change is annotated with the reason for the intervention. The source material used for verification is a fictional set of meeting notes and data points included at the end.</p>
+
+      <h3>Source material (excerpt)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;font-size:0.87rem;color:var(--muted);">
+        <p><strong>Meeting notes — Operational Review, March 2025 (fictional)</strong></p>
+        <p style="margin-top:0.5rem;">Attendees: Maria Sousa (Ops Director), James Kelleher (Finance), Priya Nair (Head of Logistics)</p>
+        <p style="margin-top:0.5rem;">Key points discussed: Q1 order processing time averaged 3.8 days, up from 3.1 days in Q4. The increase was attributed primarily to a supplier delay affecting the Valencia warehouse, which began mid-February and was resolved by 4 March. Two action items agreed: Priya to review alternative supplier contracts by 15 April; James to model cost impact of the delay for the board pack. No decision was made on whether to change the primary supplier relationship.</p>
+      </div>
+
+      <h3>AI-generated draft</h3>
+      <div class="qa-block">
+        <div class="qa-block-header"><span class="qa-label before">Before</span> Unedited AI output</div>
+        <div class="qa-block-body highlight-before">
+          <p>The quarterly operational review identified significant improvements in order processing efficiency, with the team successfully navigating supply chain disruptions to maintain strong performance metrics. Order processing times showed some variance during the quarter, reflecting the dynamic nature of global logistics. The operations team has proactively taken steps to address supplier relationships and financial modelling, positioning the organisation well for the coming quarter. Leadership expressed confidence in the team's ability to manage ongoing challenges.</p>
+        </div>
+      </div>
+
+      <h3>Annotated issues</h3>
+      <div class="annotation-row"><span class="annotation-icon">🔴</span><div class="annotation-text"><strong>"significant improvements in efficiency"</strong> — The source material records a <em>decline</em> in processing speed (3.1 days to 3.8 days). This is the opposite of the draft's claim and a direct factual inaccuracy against source. <span class="qa-label flag">Factual error</span></div></div>
+      <div class="annotation-row"><span class="annotation-icon">🔴</span><div class="annotation-text"><strong>"successfully navigating... to maintain strong performance metrics"</strong> — No basis in source material. The delay was not successfully navigated during the quarter; it ran from mid-February to 4 March and caused measurable impact. <span class="qa-label flag">Unsupported claim</span></div></div>
+      <div class="annotation-row"><span class="annotation-icon">🟡</span><div class="annotation-text"><strong>"some variance during the quarter"</strong> — Technically true but misleading by omission. The source gives specific figures (3.1 to 3.8 days) and a specific cause (Valencia warehouse, supplier delay). Vague language obscures information the reader needs. <span class="qa-label flag">Misleading by omission</span></div></div>
+      <div class="annotation-row"><span class="annotation-icon">🔴</span><div class="annotation-text"><strong>"Leadership expressed confidence"</strong> — Not recorded in the source material. No attendee made a statement of confidence. This is fabricated sentiment. <span class="qa-label flag">Fabricated content</span></div></div>
+      <div class="annotation-row"><span class="annotation-icon">🟡</span><div class="annotation-text"><strong>Action items not mentioned</strong> — The source records two specific agreed actions with owners and deadlines. The draft omits them entirely, which means a reader relying on this summary would have no record of what was agreed. <span class="qa-label flag">Material omission</span></div></div>
+
+      <h3>Edited version</h3>
+      <div class="qa-block">
+        <div class="qa-block-header"><span class="qa-label after">After</span> Edited output</div>
+        <div class="qa-block-body highlight-after">
+          <p>The March 2025 operational review covered Q1 order processing performance and a supply chain disruption affecting the Valencia warehouse.</p>
+          <p style="margin-top:0.75rem;">Order processing time averaged 3.8 days in Q1, up from 3.1 days in Q4. The increase was attributed to a supplier delay at the Valencia warehouse, which began in mid-February and was resolved by 4 March. No decision was made at the meeting on whether to change the primary supplier relationship.</p>
+          <p style="margin-top:0.75rem;"><strong>Actions agreed:</strong></p>
+          <ul style="margin-top:0.4rem;padding-left:1.2rem;">
+            <li>Priya Nair to review alternative supplier contracts — due 15 April</li>
+            <li>James Kelleher to model the cost impact of the Q1 delay for the board pack</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Editor's note</h3>
+      <div style="background:var(--accent-light);border:1px solid #C2D4C2;border-radius:6px;padding:1rem 1.25rem;margin:1rem 0;font-size:0.88rem;color:var(--muted);">
+        <span class="qa-label note">Note</span> The original draft contained four distinct accuracy problems against a short source document. The most serious — inverting the direction of performance change — would have produced a materially misleading record. The edited version is shorter, more useful, and grounded in what the source material actually records. No information was added beyond what the notes contain.
+      </div>
+    `
+  },
+
+  qa2: {
+    eyebrow: 'Internal Documentation · Polished Record',
+    title: 'Meeting Summary: Quarterly Operations Review — Fictional Client File',
+    meta: 'Documentation sample · 2025',
+    body: `
+      <p style="font-size:0.82rem;color:#A0A098;margin-bottom:1.5rem;font-style:italic;">This is a sample internal meeting summary produced from a rough AI-generated transcript draft. The client, meeting, and all participants are fictional. The document demonstrates plain-language internal documentation — accurate attribution, clear action recording, no padding.</p>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:1.5rem 0;">
+
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.5rem 1.75rem;margin:0;">
+
+        <p style="font-size:0.78rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:1rem;">Meridian Logistics Group — Internal Record</p>
+
+        <p><strong>Meeting:</strong> Q1 Operational Review</p>
+        <p><strong>Date:</strong> 12 March 2025, 14:00–15:20 CET</p>
+        <p><strong>Location:</strong> Lisbon HQ, Room 3B (hybrid — James Kelleher remote)</p>
+        <p style="margin-top:0.75rem;"><strong>Present:</strong> Maria Sousa (Ops Director, chair), James Kelleher (Finance, remote), Priya Nair (Head of Logistics), Rui Baptista (Warehouse Operations)</p>
+        <p><strong>Notes prepared by:</strong> S. Tiliki, Editorial Review</p>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;">
+
+        <h3>1. Q1 order processing performance</h3>
+        <p>Maria Sousa opened by presenting Q1 processing data. Average order processing time for Q1 was <strong>3.8 days</strong>, compared to <strong>3.1 days</strong> in Q4 2024. The increase was attributed to a supplier delay affecting the Valencia warehouse, which began in the week of 17 February and was confirmed resolved by 4 March.</p>
+        <p style="margin-top:0.6rem;">Rui Baptista noted that Valencia's throughput had returned to baseline by 10 March. He confirmed that no other warehouses were affected during the period.</p>
+        <p style="margin-top:0.6rem;">James Kelleher asked whether the delay had triggered any penalty clauses under the current supplier contract. Maria Sousa confirmed that it had not, as the delay fell within the contractual tolerance window. James noted that this would need to be reviewed if delays of similar duration recurred.</p>
+
+        <h3>2. Supplier relationship review</h3>
+        <p>Priya Nair presented a brief overview of the current primary supplier arrangements for the Valencia and Porto warehouses. The group discussed whether the February delay indicated a structural reliability issue or a one-off event.</p>
+        <p style="margin-top:0.6rem;">No consensus was reached on whether to change the primary supplier relationship. Priya noted that making a decision on the basis of a single incident would be premature, and that a review of alternative contracts would provide more information before any decision. Maria Sousa agreed.</p>
+        <p style="margin-top:0.6rem;"><strong>Decision recorded:</strong> No change to primary supplier relationship at this time. Review to be conducted before any further decision.</p>
+
+        <h3>3. Board pack preparation</h3>
+        <p>James Kelleher confirmed that the Q1 delay would need to be addressed in the upcoming board pack. He indicated that a cost model for the delay period would be the most useful format, covering direct logistics costs and any knock-on impact on delivery SLAs.</p>
+        <p style="margin-top:0.6rem;">Maria Sousa requested that the model be available for review before the board pack is submitted. No specific board date was confirmed in this meeting; James noted he would align the timeline with the CFO's office.</p>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;">
+
+        <h3>Actions</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+            <thead>
+              <tr style="background:var(--bg);border-bottom:2px solid var(--border);">
+                <th style="text-align:left;padding:0.6rem 0.75rem;font-weight:600;color:var(--text);">#</th>
+                <th style="text-align:left;padding:0.6rem 0.75rem;font-weight:600;color:var(--text);">Action</th>
+                <th style="text-align:left;padding:0.6rem 0.75rem;font-weight:600;color:var(--text);">Owner</th>
+                <th style="text-align:left;padding:0.6rem 0.75rem;font-weight:600;color:var(--text);">Due</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">1</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">Review alternative supplier contracts for Valencia and Porto warehouses and present findings to Maria Sousa</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">Priya Nair</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">15 April 2025</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">2</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">Prepare cost model for Q1 delay period (direct logistics costs + SLA impact) for board pack review</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">James Kelleher</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">TBC — to align with CFO's office</td>
+              </tr>
+              <tr>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">3</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">Confirm that Valencia throughput has been stable since 10 March and report to Maria Sousa if any new issues arise</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">Rui Baptista</td>
+                <td style="padding:0.6rem 0.75rem;color:var(--muted);">Ongoing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;">
+        <p style="font-size:0.8rem;color:#A0A098;">Next review: date to be confirmed. Summary circulated to all attendees within 24 hours of meeting. Please flag any factual errors or omissions to S. Tiliki within 48 hours of receipt.</p>
+
+      </div>
+    `
+  },
+
+  qa3: {
+    eyebrow: 'Style Guide · Adherence Review',
+    title: 'QA Annotation: Checking a Report Against an Internal Style Guide',
+    meta: 'Editorial process sample · 2025',
+    body: `
+      <p>The following shows a fictional internal report passage reviewed against a fictional house style guide. Each annotation is categorised by issue type and includes an escalation note where the resolution is ambiguous.</p>
+
+      <h3>House style guide (extract — fictional)</h3>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:1.25rem 1.5rem;margin:0.75rem 0 1.5rem;font-size:0.87rem;color:var(--muted);">
+        <p><strong>Meridian Internal Style Guide v2.1 (excerpt)</strong></p>
+        <ul style="padding-left:1.2rem;margin-top:0.5rem;">
+          <li>All figures to be expressed as numerals (not words) when above nine</li>
+          <li>Percentages: use the % symbol, not the word "percent" or "per cent"</li>
+          <li>Dates: day Month Year format (e.g. 4 March 2025). No ordinals (not "4th March")</li>
+          <li>Do not use the passive voice where the actor is known</li>
+          <li>Avoid hedging language: "appears to," "seems to," "may have" — state the finding or flag uncertainty explicitly</li>
+          <li>Action items must include an owner name (not a job title) and a specific due date or "TBC — reason"</li>
+          <li>Do not use contractions in formal internal reports</li>
+        </ul>
+      </div>
+
+      <h3>Document passage under review</h3>
+      <div class="qa-block">
+        <div class="qa-block-header"><span class="qa-label before">Draft</span> Passage submitted for QA</div>
+        <div class="qa-block-body highlight-before">
+          <p>The supplier delay which began in mid-February appears to have affected approximately twenty percent of Valencia's Q1 throughput. It was resolved by the 4th of March following action taken by the logistics team. It's estimated that the delay may have added around 0.7 days to average processing time. The Head of Logistics will be reviewing alternative supplier options before the end of Q2.</p>
+        </div>
+      </div>
+
+      <h3>Annotations</h3>
+
+      <div class="annotation-row">
+        <span class="annotation-icon">🔴</span>
+        <div class="annotation-text">
+          <strong>"approximately twenty percent"</strong> — Two style guide violations: (1) "twenty" should be "20" (numerals above nine); (2) "percent" should be "%" (symbol, not word). Corrected: "approximately 20%". <span class="qa-label flag">Style: numerals + symbols</span>
+        </div>
+      </div>
+
+      <div class="annotation-row">
+        <span class="annotation-icon">🔴</span>
+        <div class="annotation-text">
+          <strong>"appears to have affected"</strong> — Hedging language flagged by style guide. If the 20% figure is sourced from data, state it as a finding. If it is an estimate, say so explicitly. Corrected to either "affected approximately 20% of Valencia's Q1 throughput" (if confirmed) or "is estimated to have affected approximately 20%" (if estimated). <span class="qa-label flag">Style: hedging language</span> <span class="qa-label note">Escalate</span> — confirm with Priya Nair whether the 20% figure is measured or estimated before finalising.
+        </div>
+      </div>
+
+      <div class="annotation-row">
+        <span class="annotation-icon">🔴</span>
+        <div class="annotation-text">
+          <strong>"the 4th of March"</strong> — Date format violation. Style guide specifies day Month Year, no ordinals. Corrected: "4 March 2025". Year should be included on first reference to a date. <span class="qa-label flag">Style: date format</span>
+        </div>
+      </div>
+
+      <div class="annotation-row">
+        <span class="annotation-icon">🔴</span>
+        <div class="annotation-text">
+          <strong>"It was resolved... following action taken by the logistics team"</strong> — Passive construction where the actor is known. Style guide requires active voice when actor is identifiable. Corrected: "Priya Nair's team resolved the delay by 4 March 2025." <span class="qa-label flag">Style: passive voice</span>
+        </div>
+      </div>
+
+      <div class="annotation-row">
+        <span class="annotation-icon">🔴</span>
+        <div class="annotation-text">
+          <strong>"It's estimated"</strong> — Contraction in a formal internal report. Style guide prohibits contractions. Corrected: "It is estimated". <span class="qa-label flag">Style: contraction</span>
+        </div>
+      </div>
+
+      <div class="annotation-row">
+        <span class="annotation-icon">🟡</span>
+        <div class="annotation-text">
+          <strong>"may have added around 0.7 days"</strong> — Double hedging ("may have" + "around"). Style guide prohibits "may have." "Around" is borderline — acceptable if the figure is genuinely an estimate, but should be supported by a source reference. <span class="qa-label flag">Style: hedging</span> <span class="qa-label note">Escalate</span> — source of the 0.7-day figure needs to be confirmed. If it comes from James Kelleher's cost model, cite it.
+        </div>
+      </div>
+
+      <div class="annotation-row">
+        <span class="annotation-icon">🔴</span>
+        <div class="annotation-text">
+          <strong>"The Head of Logistics will be reviewing... before the end of Q2"</strong> — Two issues: (1) action item uses a job title instead of a name (style guide requires owner name); (2) "before the end of Q2" is not a specific due date or a "TBC — reason" notation. Corrected: "Priya Nair will review alternative supplier options and present findings to Maria Sousa by 15 April 2025." <span class="qa-label flag">Style: action item format</span>
+        </div>
+      </div>
+
+      <h3>Corrected passage</h3>
+      <div class="qa-block">
+        <div class="qa-block-header"><span class="qa-label after">After</span> Corrected version</div>
+        <div class="qa-block-body highlight-after">
+          <p>The supplier delay, which began in mid-February, affected approximately 20% of Valencia's Q1 throughput [<em>note: confirm measured vs. estimated — see escalation</em>]. Priya Nair's team resolved the delay by 4 March 2025. It is estimated that the delay added approximately 0.7 days to average processing time [<em>note: source of figure to be confirmed — see escalation</em>]. Priya Nair will review alternative supplier options and present findings to Maria Sousa by 15 April 2025.</p>
+        </div>
+      </div>
+
+      <h3>Escalation log</h3>
+      <div style="background:var(--accent-light);border:1px solid #C2D4C2;border-radius:6px;padding:1rem 1.25rem;margin:1rem 0;font-size:0.88rem;color:var(--muted);">
+        <p><span class="qa-label note">Escalation 1</span> &nbsp; Is the 20% throughput impact figure measured from warehouse data, or estimated? Source needs to be confirmed before the passage can be finalised. Raised with: project lead.</p>
+        <p style="margin-top:0.75rem;"><span class="qa-label note">Escalation 2</span> &nbsp; The 0.7-day processing time impact figure — is this from James Kelleher's cost model or from a separate source? If from the cost model, a reference should be added. If from another source, that source needs to be identified. Raised with: project lead.</p>
+      </div>
+
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:1rem;">7 style violations identified. 2 escalations raised. Passage held pending clarification on both escalated items — not cleared for inclusion in final report until resolved.</p>
+    `
+  }
+};
+
+function openModal(id) {
+  const s = samples[id];
+  if (!s) return;
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-eyebrow">${s.eyebrow}</div>
+    <h2 class="modal-title">${s.title}</h2>
+    <div class="modal-meta">${s.meta}</div>
+    <div class="modal-body">${s.body}</div>
+  `;
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
